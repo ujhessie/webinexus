@@ -5,9 +5,7 @@ import { GaleriaProjetos } from "../../../../componentes/layout/GaleriaProjetos/
 import {
     ArrowRight,
     ArrowUpRight,
-    LayoutTemplate,
     MessageSquareText,
-    HeartHandshake,
     MonitorSmartphone,
     Search,
     Settings2,
@@ -28,12 +26,11 @@ export const HomePage = () => {
         <>
             <HeroSection />
             <MarqueeSection />
-            <QuemSomosSection />
             <OQueOferecemosSection />
-            <ComoFuncionaSection />
             <PorQueEscolherSection />
             <MarqueeSection reverse />
             <PortfolioSection />
+            <ComoFuncionaSection />
             <FaqSection />
             <CTAQuemSomos />
         </>
@@ -54,78 +51,6 @@ const MarqueeSection = ({ reverse = false }) => (
         <li>Otimização de performance</li>
     </Marquee>
 );
-
-const QuemSomosSection = () => {
-    const diferenciais = [
-        {
-            icone: LayoutTemplate,
-            titulo: "Projeto personalizado para o seu negócio",
-        },
-        {
-            icone: MessageSquareText,
-            titulo: "Comunicação clara, sem termos técnicos",
-        },
-        {
-            icone: HeartHandshake,
-            titulo: "Acompanhamento do início ao fim",
-        },
-    ];
-
-    return (
-        <section className='relative overflow-hidden bg-preto-fosco py-20 lg:py-28'>
-            {/* Brilho decorativo de fundo */}
-            <div className='absolute -top-24 -right-24 w-96 h-96 bg-roxo-principal/10 blur-3xl rounded-full pointer-events-none' />
-
-            <div className='content-section relative grid lg:grid-cols-2 gap-12 lg:gap-16 items-center'>
-                {/* Coluna Texto */}
-                <div>
-                    <div className='reveal'>
-                        <Badge textoBadge='QUEM SOMOS' />
-                    </div>
-                    <h2 className='mb-5 reveal' style={{ "--reveal-i": 1 }}>
-                        Um parceiro que resolve —{" "}
-                        <strong>e fala a sua língua.</strong>
-                    </h2>
-                    <p
-                        className='text-gray-300 leading-relaxed mb-8 reveal'
-                        style={{ "--reveal-i": 2 }}
-                    >
-                        A Web iNexus une estratégia, design e tecnologia para
-                        construir soluções que funcionam de verdade. Há mais de
-                        5 anos criamos presenças online para negócios que
-                        querem crescer — sem enrolação e sem termo técnico
-                        difícil. Você conta o problema, nós mostramos a solução
-                        e fazemos acontecer.
-                    </p>
-                    <div className='reveal' style={{ "--reveal-i": 3 }}>
-                        <Botao
-                            href='/quem-somos'
-                            iconCTA={<ArrowRight className='w-5 h-5 text-white' />}
-                        >
-                            CONHEÇA A WEB INEXUS
-                        </Botao>
-                    </div>
-                </div>
-
-                {/* Coluna Diferenciais */}
-                <div className='flex flex-col gap-4'>
-                    {diferenciais.map(({ icone: Icone, titulo }, i) => (
-                        <div
-                            key={titulo}
-                            className='reveal flex items-center gap-4 p-5 rounded-2xl bg-preto-escuro hover:bg-[#101120] transition-colors duration-300'
-                            style={{ "--reveal-i": i }}
-                        >
-                            <span className='shrink-0 w-11 h-11 rounded-xl grad-icon flex items-center justify-center'>
-                                <Icone className='w-5 h-5 text-white' />
-                            </span>
-                            <p className='font-titulo font-semibold'>{titulo}</p>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-};
 
 const SERVICOS = [
     {
