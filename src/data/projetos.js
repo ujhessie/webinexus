@@ -232,7 +232,7 @@ export const projetos = [
         "id": "identidade-visual-loja-de-artesanatos-em-desenvolvimento",
         "titulo": "Identidade Visual - Loja de artesanatos - Em desenvolvimento",
         "breveDescricao": "",
-        "descricao": "",
+        "descricao": "Desenvolvimento da identidade visual\n\nCriação de uma identidade visual para uma loja de artesanatos, buscando transmitir personalidade, criatividade e valorização do trabalho artesanal.\n\nO projeto contempla o desenvolvimento do logotipo, definição da paleta de cores, escolha tipográfica e criação de elementos gráficos, formando uma identidade visual consistente e aplicável aos diferentes materiais de comunicação da marca.",
         "categorias": [
             "identidade"
         ],

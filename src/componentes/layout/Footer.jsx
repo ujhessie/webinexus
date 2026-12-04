@@ -24,39 +24,19 @@ export const Footer = ({
         { texto: "Termos de uso", href: "/termos-de-uso" },
         { texto: "Cookies", href: "/cookies" },
     ],
-    redesSociais = [
-        {
-            nome: "Instagram",
-            href: "https://instagram.com",
-            icone: <FaInstagram className='w-5 h-5 text-black' />,
-        },
-        {
-            nome: "Instagram",
-            href: "https://instagram.com",
-            icone: <FaInstagram className='w-5 h-5 text-black' />,
-        },
-        {
-            nome: "Instagram",
-            href: "https://instagram.com",
-            icone: <FaInstagram className='w-5 h-5 text-black' />,
-        },
-        {
-            nome: "Instagram",
-            href: "https://instagram.com",
-            icone: <FaInstagram className='w-5 h-5 text-black' />,
-        },
-    ],
     contato = {
         whatsapp: "https://wa.me/5598988740103",
         telefone: "WhatsApp · (98) 98874-0103",
+        instagram: "https://www.instagram.com/webinexus/",
+        instagramTexto: "Instagram · @webinexus",
         nota: "Atendimento em todo o Brasil",
     },
 }) => {
     return (
         <footer className='w-full bg-preto-escuro py-16 sm:py-20 text-white'>
-            <div className='content-section grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10'>
+            <div className='content-section grid sm:grid-cols-2 lg:grid-cols-4 gap-10'>
                 {/* Coluna 1: Marca, contato rápido e copyright */}
-                <div className='sm:col-span-2 md:col-span-1'>
+                <div className='sm:col-span-2 lg:col-span-1'>
                     <Link to='/' aria-label='Web iNexus — página inicial'>
                         <img
                             src={logo}
@@ -68,16 +48,27 @@ export const Footer = ({
                         {tagline}
                     </p>
 
-                    <a
-                        href={contato.whatsapp}
-                        target='_blank'
-                        rel='noopener noreferrer'
-                        className='button-press flex items-center gap-2 font-titulo font-semibold text-sm text-white hover:text-roxo-claro transition-colors mt-5'
-                    >
-                        <FaWhatsapp className='w-4 h-4' />
-                        {contato.telefone}
-                    </a>
-                    <p className='text-sm text-neutral-400 font-corpo mt-1'>
+                    <div className='mt-5 space-y-2.5'>
+                        <a
+                            href={contato.whatsapp}
+                            target='_blank'
+                            rel='noopener noreferrer'
+                            className='button-press flex items-center gap-3 rounded-xl bg-preto-fosco border border-white/10 hover:border-roxo-principal/60 px-3.5 py-2.5 font-titulo font-semibold text-sm text-white hover:text-roxo-claro transition-colors'
+                        >
+                            <FaWhatsapp className='w-4 h-4 text-roxo-claro shrink-0' />
+                            <span>{contato.telefone}</span>
+                        </a>
+                        <a
+                            href={contato.instagram}
+                            target='_blank'
+                            rel='noopener noreferrer'
+                            className='button-press flex items-center gap-3 rounded-xl bg-preto-fosco border border-white/10 hover:border-roxo-principal/60 px-3.5 py-2.5 font-titulo font-semibold text-sm text-white hover:text-roxo-claro transition-colors'
+                        >
+                            <FaInstagram className='w-4 h-4 text-roxo-claro shrink-0' />
+                            <span>{contato.instagramTexto}</span>
+                        </a>
+                    </div>
+                    <p className='text-sm text-neutral-400 font-corpo mt-2'>
                         {contato.nota}
                     </p>
 
@@ -132,29 +123,6 @@ export const Footer = ({
                             </li>
                         ))}
                     </ul>
-                </div>
-
-                {/* Coluna 5: Redes Sociais */}
-                <div>
-                    <h4 className='font-titulo font-bold text-white text-base sm:text-lg mb-4'>
-                        Redes Sociais
-                    </h4>
-                    <div className='flex items-center gap-3 flex-wrap'>
-                        {redesSociais.map((rede, index) => (
-                            <a
-                                key={index}
-                                href={rede.href}
-                                target='_blank'
-                                rel='noopener noreferrer'
-                                aria-label={
-                                    rede.nome || `Rede social ${index + 1}`
-                                }
-                                className='button-press w-10 h-10 rounded-full bg-white flex items-center justify-center text-black hover:bg-neutral-200 hover:scale-105 transition-[background-color,transform] shrink-0'
-                            >
-                                {rede.icone}
-                            </a>
-                        ))}
-                    </div>
                 </div>
             </div>
         </footer>

@@ -826,7 +826,7 @@ import { FaWhatsapp } from "react-icons/fa";
                     <ComponentDocCard
                         nome="Footer"
                         arquivo="src/componentes/layout/Footer.jsx"
-                        descricao="Rodapé universal da aplicação com logotipo, slogan, copyright, blocos verticais de links (navegação, soluções e legal) e botões de redes sociais circulares."
+                        descricao="Rodapé universal da aplicação com logotipo, slogan, contatos diretos (WhatsApp e Instagram), copyright e blocos verticais de links (navegação, soluções e legal)."
                         copiado={copiado}
                         aoCopiar={copiarTexto}
                         codigoJSX={`import { Footer } from "../componentes/layout/Footer.jsx";
@@ -843,7 +843,7 @@ import { FaWhatsapp } from "react-icons/fa";
                             { nome: "linksNavegacao", tipo: "Array<{ texto, href }>", padrao: "[...]", desc: "Links da coluna Navegação" },
                             { nome: "solucoes", tipo: "Array<{ texto, href }>", padrao: "[...]", desc: "Links da coluna Soluções" },
                             { nome: "linksLegais", tipo: "Array<{ texto, href }>", padrao: "[...]", desc: "Links da coluna Legal" },
-                            { nome: "redesSociais", tipo: "Array<{ nome, href, icone }>", padrao: "[...]", desc: "Lista de redes sociais com ícones circulares" },
+                            { nome: "contato", tipo: "{ whatsapp, telefone, instagram, instagramTexto, nota }", padrao: "{...}", desc: "Links e informações de contato direto (WhatsApp e Instagram)" },
                         ]}
                     >
                         <div className="rounded-xl overflow-hidden border border-white/10 bg-preto-escuro">
