@@ -36,7 +36,7 @@ export const RevealObserver = () => {
                     }
                 });
             },
-            { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+            { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
         );
 
         alvos.forEach((alvo) => observer.observe(alvo));

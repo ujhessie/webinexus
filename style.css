@@ -206,16 +206,61 @@ article[id] {
    — entradas no scroll, press nos controles, foco visível
    ============================================================ */
 
+/* Entrada imediata da Hero (acima da dobra, sem esperar IntersectionObserver) */
+@keyframes heroEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes heroGaleriaEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(36px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.hero-entrada {
+    animation: heroEntrada 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--reveal-i, 0) * 90ms);
+}
+
+.hero-galeria-entrada {
+    animation: heroGaleriaEntrada 900ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
+}
+
 /* Entrada escalonada quando o elemento chega na tela */
 .js .reveal {
     opacity: 0;
-    transform: translateY(26px);
+    transform: translateY(24px) scale(0.985);
     transition:
         opacity 650ms cubic-bezier(0.16, 1, 0.3, 1),
         transform 750ms cubic-bezier(0.16, 1, 0.3, 1);
     transition-delay: calc(var(--reveal-i, 0) * 90ms);
 }
 .js .reveal.is-in {
+    opacity: 1;
+    transform: none;
+}
+
+/* Mockups internos dos cards entram logo após o card */
+.js .reveal .reveal-mockup {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+        opacity 700ms cubic-bezier(0.16, 1, 0.3, 1) 180ms,
+        transform 800ms cubic-bezier(0.16, 1, 0.3, 1) 180ms;
+}
+.js .reveal.is-in .reveal-mockup {
     opacity: 1;
     transform: none;
 }
@@ -257,7 +302,10 @@ summary:focus-visible {
     .card-entrada,
     .animate-fade-in,
     .animate-fade-in-up,
-    .reveal {
+    .hero-entrada,
+    .hero-galeria-entrada,
+    .reveal,
+    .reveal .reveal-mockup {
         animation: none !important;
         transition: none !important;
         opacity: 1 !important;

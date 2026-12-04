@@ -1,88 +1,60 @@
 import { Badge } from "../../../../componentes/ui/Badge/Badge";
 import { Botao } from "../../../../componentes/ui/Botao/Botao";
-import { FaWhatsapp } from "react-icons/fa";
 
 export const HeroSection = () => {
-    const metricas = [
-        { valor: "+5 anos", rotulo: "de experiência com a web" },
-        { valor: "100%", rotulo: "soluções personalizadas" },
-        { valor: "24h", rotulo: "retorno em até um dia útil" },
-        { valor: "No prazo", rotulo: "entregas dentro do combinado" },
-    ];
-
     return (
-        <section className='relative pt-24 pb-20 lg:pt-32 lg:pb-28 bg-[url(/bg.png)] bg-cover bg-center'>
+        <section className='relative overflow-hidden pt-24 sm:pt-28 lg:pt-[134px] pb-0 bg-[url(/bg.png)] bg-cover bg-center'>
             {/* Véu escuro sobre a foto de fundo */}
             <div className='scrim absolute inset-0 z-0' />
 
             <div className='content-section relative z-10'>
-                <div className='max-w-6xl mx-auto text-center flex flex-col items-center'>
-                    <div className='reveal'>
+                <div className='max-w-[826px] mx-auto text-center flex flex-col items-center'>
+                    <div className='hero-entrada'>
                         <Badge textoBadge='SOLUÇÕES DIGITAIS PARA O SEU NEGÓCIO' />
                     </div>
 
                     <h1
-                        className='text-3xl uppercase sm:text-5xl lg:text-6xl font-bold font-titulo leading-[1.1] tracking-tight text-white mt-2 mb-6 reveal'
+                        className='text-3xl sm:text-5xl lg:text-[60px] uppercase font-bold font-titulo leading-none tracking-[-0.025em] text-white mb-6 hero-entrada'
                         style={{ "--reveal-i": 1 }}
                     >
-                        Soluções digitais que{" "}
-                        <span className='grad-texto-hero'>
-                            trabalham pelo seu negócio.
-                        </span>{" "}
-                        Não o contrário.
+                        Tecnologia que faz sentido para o seu negócio.
                     </h1>
 
                     <p
-                        className='font-corpo text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl mb-10 reveal'
+                        className='font-corpo text-base sm:text-lg text-[#D1D5DC] leading-[1.625] max-w-[826px] mb-6 hero-entrada'
                         style={{ "--reveal-i": 2 }}
                     >
-                        Desenvolvemos soluções para negócios que querem crescer
-                        na internet — do site à ferramenta que organiza o seu
-                        dia a dia. Seu negócio fica fácil de achar, passa mais
-                        credibilidade e você para de perder cliente na bagunça
-                        do WhatsApp.
+                        Criamos sites, sistemas e soluções visuais para ajudar
+                        seu negócio a melhorar sua presença e seus resultados no
+                        digital.
                     </p>
 
                     <div
-                        className='flex flex-wrap items-center justify-center gap-4 w-full sm:w-auto reveal'
+                        className='flex justify-center w-full sm:w-auto hero-entrada'
                         style={{ "--reveal-i": 3 }}
                     >
                         <Botao
                             href='https://wa.me/5598988740103'
                             target='_blank'
                             rel='noopener noreferrer'
-                            aria-label='Quero uma solução pro meu negócio — abre o WhatsApp'
-                            iconCTA={<FaWhatsapp className='w-4 h-4' />}
+                            aria-label='Vamos conversar sobre seu projeto? — abre o WhatsApp'
+                            className='!rounded-full !px-7 sm:!px-8 !py-4 sm:!py-6 !text-sm sm:!text-lg !leading-5 !tracking-[0.04em]'
                         >
-                            QUERO UMA SOLUÇÃO PRO MEU NEGÓCIO
-                        </Botao>
-                        <Botao
-                            tipoBotao='outline'
-                            href='/portfolio'
-                            className='border-white/20 text-white hover:bg-white/10'
-                        >
-                            VER NOSSOS TRABALHOS
+                            Vamos conversar sobre seu projeto?
                         </Botao>
                     </div>
                 </div>
+            </div>
 
-                {/* Métricas */}
-                <div className='mt-16 sm:mt-20 pt-12 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8'>
-                    {metricas.map((item, idx) => (
-                        <div
-                            key={item.valor}
-                            className='reveal flex flex-col items-center text-center p-4 rounded-2xl bg-white/[0.02] transition-colors duration-300 hover:bg-white/[0.05]'
-                            style={{ "--reveal-i": idx }}
-                        >
-                            <span className='tabular font-titulo font-bold text-3xl sm:text-4xl lg:text-5xl grad-texto-metrica mb-2'>
-                                {item.valor}
-                            </span>
-                            <span className='font-corpo text-sm text-gray-300 max-w-[180px]'>
-                                {item.rotulo}
-                            </span>
-                        </div>
-                    ))}
-                </div>
+            {/* Galeria curva de robôs futuristas */}
+            <div className='relative z-[5] -mt-6 sm:-mt-16 lg:-mt-[115px] flex justify-center pointer-events-none select-none hero-galeria-entrada'>
+                <img
+                    src='/galeria-robos-hero.png'
+                    alt='Galeria curva de robôs futuristas'
+                    width={2172}
+                    height={724}
+                    className='w-[175vw] sm:w-[155vw] lg:w-[2310px] max-w-none h-auto shrink-0'
+                />
             </div>
         </section>
     );
