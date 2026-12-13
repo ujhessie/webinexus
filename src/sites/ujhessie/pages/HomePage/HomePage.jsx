@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { Botao } from "../../../../componentes/ui/Botao/Botao";
 import { Badge } from "../../../../componentes/ui/Badge/Badge";
 import { Marquee } from "../../../../componentes/ui/Marquee/Marquee";
@@ -19,76 +19,77 @@ export const HomePage = () => {
 // Hero Section
 const HeroSection = () => {
     return (
-        <section id='inicio' className='relative w-full overflow-hidden '>
-            <div className='content-section flex flex-col-reverse lg:flex-row items-center lg:items-center justify-between min-h-140 lg:min-h-160'>
-                {/* Lado Esquerdo - Conteúdo Textual e CTAs */}
-                <div className='div-content-texto  w-full lg:w-1/2 flex flex-col items-start py-12 sm:py-16 lg:py-20 z-10'>
-                    {/* Badge */}
-                    <div className='reveal'>
-                        <Badge />
-                    </div>
+        <section
+            id='inicio'
+            className='relative isolate flex h-svh min-h-160 w-full overflow-hidden bg-preto-escuro'
+        >
+            {/* Fundo full-bleed: colagem de projetos */}
+            <img
+                src='/ujhessie-hero-bg.png'
+                alt=''
+                aria-hidden='true'
+                className='absolute inset-0 h-full w-full select-none object-cover object-center'
+            />
 
-                    {/* Título Principal */}
+            {/* Conteúdo ancorado no rodapé do hero */}
+            <div className='absolute inset-x-0 bottom-0 flex flex-col items-center px-4 pb-12 sm:pb-16 lg:px-6 lg:pb-[114px]'>
+                {/* Cópia sólida do título (fica atrás do retrato) + cópia vazada (na frente) */}
+                <div className='relative w-fit'>
                     <h1
-                        className='font-black text-white tracking-tight uppercase lg:leading-[50%] font-titulo reveal'
+                        className='hero-titulo hero-entrada relative z-10'
                         style={{ "--reveal-i": 1 }}
                     >
-                        JESSE RODRIGUES
+                        Jesse Rodrigues
                     </h1>
 
-                    {/* Subtítulo Destaque */}
-                    <div
-                        className='text-2xl sm:text-3xl lg:text-[38px] font-black tracking-tight uppercase leading-tight font-titulo mt-2 sm:mt-3 reveal'
-                        style={{ "--reveal-i": 2 }}
+                    <span
+                        aria-hidden='true'
+                        className='hero-titulo hero-titulo-contorno hero-entrada absolute inset-0 z-30'
+                        style={{ "--reveal-i": 1 }}
                     >
-                        <span className='text-roxo-principal'>
-                            DEV, DESIGNER{" "}
-                        </span>
-                        <span className='text-white font-thin'>
-                            & UM POUCO MAIS
-                        </span>
-                    </div>
-
-                    {/* Descrição */}
-                    <p
-                        className='text-zinc-200 text-sm sm:text-base lg:text-[17px] leading-relaxed max-w-lg mt-4 mb-8 font-corpo reveal'
-                        style={{ "--reveal-i": 3 }}
-                    >
-                        Aqui você verá um pouco do meu mundo. Explore tudo sobre
-                        mim e caso querias saber um pouco mais, fique a vontade
-                        para entrar em contato comigo.
-                    </p>
-
-                    <div
-                        className='flex flex-wrap items-center gap-4 sm:gap-5 w-full sm:w-auto reveal'
-                        style={{ "--reveal-i": 4 }}
-                    >
-                        <Botao
-                            textoCTA='Fale Comigo'
-                            iconCTA={
-                                <ArrowRight className='w-4 h-4 text-white' />
-                            }
-                        />
-                        <Botao
-                            textoCTA={"Ver meus trabalhos"}
-                            tipoBotao='secundario'
-                            href='#trabalhos'
-                            iconCTA={
-                                <ArrowRight className='w-4 h-4 text-white' />
-                            }
-                        />
-                    </div>
+                        Jesse Rodrigues
+                    </span>
                 </div>
 
-                {/* Lado Direito - Imagem do Jesse */}
-                <div className='div-imagem  w-full h-full lg:w-1/2  flex justify-cecnter lg:justify-center  items-end relative '>
-                    <img
-                        src='/jesse.png'
-                        alt='Jesse Rodrigues'
-                        className='h-full max-w-90 sm:max-w-115 lg:max-w-[1800px] mx-auto pointer-events-none select-none'
-                    />
+                <p
+                    className='hero-subtitulo hero-entrada relative z-50 mt-3 max-w-[21rem] text-balance text-center text-cinza sm:max-w-none lg:mt-[9px]'
+                    style={{ "--reveal-i": 2 }}
+                >
+                    Tecnologia E Soluções Para Transformar Ideias Em Resultados.
+                </p>
+
+                <div
+                    className='hero-entrada relative z-50 mt-4 sm:mt-5 lg:mt-[19px]'
+                    style={{ "--reveal-i": 3 }}
+                >
+                    <a
+                        href='#sobre-mim'
+                        className='button-press inline-flex h-11 items-center gap-2.5 rounded-full bg-cinza pl-5 pr-3 font-titulo text-[13px] font-medium uppercase tracking-[0.2em] text-black transition-colors hover:bg-white sm:h-12 sm:gap-3 sm:pl-6 sm:pr-4 sm:text-sm lg:h-[51px] lg:pl-6 lg:pr-4 lg:text-base'
+                    >
+                        <span>Ver mais</span>
+                        <span
+                            aria-hidden='true'
+                            className='flex h-8 w-8 items-center justify-center lg:h-[35px] lg:w-[35px]'
+                        >
+                            <ArrowDown size={19} strokeWidth={2} />
+                        </span>
+                    </a>
                 </div>
             </div>
+
+            {/* Retrato: entre a cópia sólida e a vazada do título */}
+            <img
+                src='/ujhessie-hero-jesse.png'
+                alt='Jesse Rodrigues'
+                className='hero-entrada pointer-events-none absolute bottom-0 left-1/2 z-20 aspect-square w-[120vw] max-w-[min(92.5svh,560px)] -translate-x-1/2 select-none object-contain sm:w-[90vw] sm:max-w-[min(92.5svh,640px)] md:h-[min(92.5svh,758px)] md:w-auto md:max-w-none'
+                style={{ "--reveal-i": 0 }}
+            />
+
+            {/* Véu inferior do Figma */}
+            <div
+                aria-hidden='true'
+                className='hero-gradiente pointer-events-none absolute inset-0 z-40'
+            />
         </section>
     );
 };

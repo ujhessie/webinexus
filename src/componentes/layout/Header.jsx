@@ -3,9 +3,33 @@ import { useState } from "react";
 import { FaWhatsapp } from "react-icons/fa";
 import { Menu, X } from "lucide-react";
 
-const estaAtivo = (pathname, url) => {
-    if (url === "/") return pathname === "/";
-    return pathname === url || pathname.startsWith(`${url}/`);
+const normalizarDestino = (url) => {
+    const [caminho, hash = ""] = url.split("#");
+    return {
+        caminho: caminho || "/",
+        hash: hash ? `#${hash}` : "",
+    };
+};
+
+const estaAtivo = (pathname, hash, url) => {
+    const destino = normalizarDestino(url);
+
+    // Links sem hash (ex.: /portfolio) permanecem ativos nas rotas filhas
+    if (!destino.hash) {
+        if (destino.caminho === "/") return pathname === "/" && !hash;
+
+        return (
+            pathname === destino.caminho ||
+            pathname.startsWith(`${destino.caminho}/`)
+        );
+    }
+
+    if (destino.caminho !== pathname) return false;
+
+    // Na home sem hash, "Início" é o item ativo
+    if (pathname === "/" && !hash) return destino.hash === "#inicio";
+
+    return hash === destino.hash;
 };
 
 export const Header = ({
@@ -13,18 +37,37 @@ export const Header = ({
     altLogo = "UJHESSIE",
     links = {},
     configCTA = {},
+    variante = "padrao",
 }) => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const { pathname } = useLocation();
+    const { pathname, hash } = useLocation();
+    const sobreposto = variante === "sobreposto";
 
     return (
-        <header className='relative w-full bg-preto-escuro z-50'>
-            <div className='content-section py-5 sm:py-6 flex items-center justify-between'>
-                <Logo logo={logo} alt={altLogo} />
+        <header
+            className={`w-full z-50 ${
+                sobreposto
+                    ? "absolute inset-x-0 top-0 border-b border-white/5 bg-transparent py-2 shadow-[0_4px_4px_rgba(0,0,0,0.05)] lg:py-[10px]"
+                    : "relative bg-preto-escuro"
+            }`}
+        >
+            <div
+                className={
+                    sobreposto
+                        ? "mx-auto flex h-16 w-full max-w-[1400px] items-center justify-between px-5 sm:h-[72px] sm:px-10 lg:h-[92px] lg:px-[70px]"
+                        : "content-section py-5 sm:py-6 flex items-center justify-between"
+                }
+            >
+                <Logo logo={logo} alt={altLogo} sobreposto={sobreposto} />
 
-                <NavDesktop links={links} pathname={pathname} />
+                <NavDesktop
+                    links={links}
+                    pathname={pathname}
+                    hash={hash}
+                    sobreposto={sobreposto}
+                />
 
-                <BotaoCTA configCTA={configCTA} />
+                <BotaoCTA configCTA={configCTA} sobreposto={sobreposto} />
 
                 <BotaoHamburguer
                     isOpen={isMenuOpen}
@@ -36,42 +79,63 @@ export const Header = ({
                 isOpen={isMenuOpen}
                 links={links}
                 pathname={pathname}
+                hash={hash}
                 configCTA={configCTA}
+                sobreposto={sobreposto}
                 onClose={() => setIsMenuOpen(false)}
             />
         </header>
     );
 };
 
-const Logo = ({ logo, alt, href = "/" }) => {
+const Logo = ({ logo, alt, href = "/", sobreposto = false }) => {
     return (
         <Link to={href} aria-label='Voltar para a página inicial'>
             <img
                 src={logo}
                 alt={alt}
-                className='h-6 sm:h-7 w-auto object-contain'
+                className={`${
+                    sobreposto ? "h-6 sm:h-[25px] lg:h-[26px]" : "h-6 sm:h-7"
+                } w-auto object-contain`}
             />
         </Link>
     );
 };
 
-const NavDesktop = ({ links = {}, pathname }) => {
+const NavDesktop = ({ links = {}, pathname, hash, sobreposto = false }) => {
     return (
         <nav
-            className='hidden lg:flex items-center bg-white/6 border border-white/10 rounded-full p-1.5' /* taste-skill-ignore: contêiner da navegação pede borda fina */
+            className={
+                sobreposto
+                    ? "hidden lg:flex items-center gap-6 rounded-full border border-white/[0.08] bg-white/[0.03] px-6 py-[9px] backdrop-blur-[5px]"
+                    : "hidden lg:flex items-center bg-white/6 border border-white/10 rounded-full p-1.5" /* taste-skill-ignore: contêiner da navegação pede borda fina */
+            }
             aria-label='Navegação principal'
         >
-            <ul className='flex items-center gap-1 list-none m-0 p-0'>
+            <ul
+                className={`flex items-center list-none m-0 p-0 ${
+                    sobreposto ? "gap-6" : "gap-1"
+                }`}
+            >
                 {Object.entries(links).map(([texto, url]) => {
-                    const isActive = estaAtivo(pathname, url);
+                    const isActive = estaAtivo(pathname, hash, url);
+
                     return (
                         <li key={texto}>
                             <Link
                                 to={url}
-                                className={`button-press font-titulo text-sm px-5 py-2 rounded-full whitespace-nowrap block transition-colors ${
-                                    isActive
-                                        ? "grad-btn sombra-nav text-white font-semibold"
-                                        : "text-white/75 hover:text-white hover:bg-white/5 font-medium"
+                                className={`button-press font-titulo text-sm whitespace-nowrap rounded-full transition-colors ${
+                                    sobreposto
+                                        ? `inline-flex h-[42px] items-center justify-center ${
+                                              isActive
+                                                  ? "bg-white px-6 font-medium text-black"
+                                                  : "font-normal text-white/60 hover:text-white"
+                                          }`
+                                        : `block px-5 py-2 ${
+                                              isActive
+                                                  ? "grad-btn sombra-nav text-white font-semibold"
+                                                  : "text-white/75 hover:text-white hover:bg-white/5 font-medium"
+                                          }`
                                 }`}
                             >
                                 {texto}
@@ -84,7 +148,7 @@ const NavDesktop = ({ links = {}, pathname }) => {
     );
 };
 
-const BotaoCTA = ({ configCTA = {} }) => {
+const BotaoCTA = ({ configCTA = {}, sobreposto = false }) => {
     const { textoCTA = "Fale conosco", urlCTA } = configCTA;
 
     if (!textoCTA) return null;
@@ -95,9 +159,13 @@ const BotaoCTA = ({ configCTA = {} }) => {
                 href={urlCTA || "#"}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='button-press sombra-btn grad-btn inline-flex items-center gap-3 px-6 py-3.5 text-white font-titulo font-bold text-sm tracking-wider uppercase rounded-xl hover:-translate-y-0.5'
+                className={
+                    sobreposto
+                        ? "button-press inline-flex h-[42px] items-center gap-2 rounded-[10px] bg-cinza px-6 font-titulo text-base font-medium text-black transition-colors hover:bg-white"
+                        : "button-press sombra-btn grad-btn inline-flex items-center gap-3 px-6 py-3.5 text-white font-titulo font-bold text-sm tracking-wider uppercase rounded-xl hover:-translate-y-0.5"
+                }
             >
-                <FaWhatsapp />
+                <FaWhatsapp className={sobreposto ? "text-lg" : ""} />
                 <span>{textoCTA}</span>
             </a>
         </div>
@@ -120,11 +188,17 @@ const MenuMobile = ({
     isOpen,
     links = {},
     pathname,
+    hash,
     configCTA = {},
+    sobreposto = false,
     onClose,
 }) => (
     <div
-        className={`lg:hidden absolute top-full left-0 w-full bg-[#0a0a0c]/98 px-6 py-6 flex flex-col gap-4 z-50 transition-[opacity,transform] duration-300 ${
+        className={`lg:hidden absolute top-full left-0 w-full px-6 py-6 flex flex-col gap-4 z-50 transition-[opacity,transform] duration-300 ${
+            sobreposto
+                ? "border-b border-white/5 bg-[#0a0a0c]/95 backdrop-blur-xl"
+                : "bg-[#0a0a0c]/98"
+        } ${
             isOpen
                 ? "opacity-100 translate-y-0"
                 : "pointer-events-none -translate-y-2 opacity-0"
@@ -132,17 +206,22 @@ const MenuMobile = ({
     >
         <nav className='flex flex-col gap-1.5' aria-label='Navegação móvel'>
             {Object.entries(links).map(([texto, url], i) => {
-                const isActive = estaAtivo(pathname, url);
+                const isActive = estaAtivo(pathname, hash, url);
+
                 return (
                     <Link
                         key={texto}
                         to={url}
                         onClick={onClose}
                         style={{ animationDelay: `${i * 45}ms` }}
-                        className={`px-4 py-3 rounded-xl font-titulo text-sm font-medium animate-fade-in-up transition-colors ${
-                            isActive
-                                ? "grad-btn sombra-nav text-white font-semibold"
-                                : "text-white/80 hover:text-white hover:bg-white/5"
+                        className={`px-4 py-3 rounded-xl font-titulo text-sm animate-fade-in-up transition-colors ${
+                            sobreposto
+                                ? isActive
+                                    ? "bg-white text-black font-semibold"
+                                    : "text-white/80 hover:text-white hover:bg-white/5 font-medium"
+                                : isActive
+                                  ? "grad-btn sombra-nav text-white font-semibold"
+                                  : "text-white/80 hover:text-white hover:bg-white/5 font-medium"
                         }`}
                     >
                         {texto}
@@ -157,7 +236,11 @@ const MenuMobile = ({
                 target='_blank'
                 rel='noopener noreferrer'
                 onClick={onClose}
-                className='button-press sombra-btn grad-btn flex items-center justify-center gap-3 px-5 py-3.5 text-white font-titulo font-bold text-sm tracking-wider uppercase rounded-xl mt-5 w-full'
+                className={`button-press flex items-center justify-center gap-3 px-5 py-3.5 rounded-xl mt-5 w-full ${
+                    sobreposto
+                        ? "bg-cinza font-titulo text-base font-medium text-black hover:bg-white"
+                        : "sombra-btn grad-btn text-white font-titulo font-bold text-sm tracking-wider uppercase"
+                }`}
             >
                 <FaWhatsapp />
                 <span>{configCTA.textoCTA}</span>

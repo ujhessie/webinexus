@@ -14,7 +14,7 @@ const linksHeader = {
 };
 
 const configCTA = {
-    textoCTA: "FALE COMIGO",
+    textoCTA: "Fale Comigo",
     urlCTA: "https://wa.me/5500000000000",
 };
 
@@ -34,6 +34,7 @@ export const UjhessieSite = () => {
             <ScrollTop />
             <RevealObserver />
             <Header
+                variante={pathname === "/" ? "sobreposto" : "padrao"}
                 logo="/ujhessie-logo.svg"
                 altLogo="Ujhessie"
                 links={linksHeader}

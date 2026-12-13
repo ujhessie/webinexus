@@ -779,7 +779,7 @@ import { FaWhatsapp } from "react-icons/fa";
                     <ComponentDocCard
                         nome="Header"
                         arquivo="src/componentes/layout/Header.jsx"
-                        descricao="Cabeçalho responsivo universal com logotipo, menu em pílula de vidro (desktop), botão CTA para WhatsApp e gaveta de menu hambúrguer para mobile."
+                        descricao="Cabeçalho responsivo universal com logotipo, menu em pílula de vidro (desktop), botão CTA para WhatsApp e gaveta de menu hambúrguer para mobile. A variante sobreposto remove o fundo e posiciona o header sobre o hero, com item ativo branco e CTA claro."
                         copiado={copiado}
                         aoCopiar={copiarTexto}
                         codigoJSX={`import { Header } from "../componentes/layout/Header.jsx";
@@ -801,6 +801,7 @@ import { FaWhatsapp } from "react-icons/fa";
                             { nome: "altLogo", tipo: "string", padrao: "'UJHESSIE'", desc: "Texto alternativo do logotipo (acessibilidade)" },
                             { nome: "links", tipo: "object { [rotulo]: url }", padrao: "{}", desc: "Mapa de rotas exibidas no menu" },
                             { nome: "configCTA", tipo: "object { textoCTA, urlCTA }", padrao: "{}", desc: "Configurações do botão de WhatsApp" },
+                            { nome: "variante", tipo: "'padrao' | 'sobreposto'", padrao: "'padrao'", desc: "Sobreposto deixa o header transparente e absoluto sobre o hero, com nav clara e item ativo branco" },
                         ]}
                     >
                         <div className="p-2 rounded-xl bg-preto-escuro border border-white/10 overflow-hidden">

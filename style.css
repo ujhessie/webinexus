@@ -9,6 +9,7 @@
     --color-roxo-claro: #b62dfe;
     --color-preto-fosco: #161724;
     --color-preto-escuro: #050610;
+    --color-cinza: #d8d7d7;
 
     --font-titulo: "Space Grotesk", sans-serif;
     --font-corpo: "Poppins", sans-serif;
@@ -142,6 +143,41 @@ html {
 section[id],
 article[id] {
     scroll-margin-top: 6.5rem;
+}
+
+/* ============================================================
+   Hero Ujhessie — título recortado pelo retrato
+   ============================================================ */
+.hero-titulo {
+    font-family: var(--font-titulo);
+    font-size: clamp(2rem, 10.26vw, 6rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #ffffff;
+}
+
+.hero-titulo-contorno {
+    color: transparent;
+    -webkit-text-stroke: clamp(0.75px, 0.021em, 2px) #ffffff; /* taste-skill-ignore: contorno do título sobre o retrato, efeito do Figma */
+}
+
+.hero-subtitulo {
+    font-family: var(--font-titulo);
+    font-size: clamp(1rem, 1.6667vw, 1.5rem);
+    font-weight: 500;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+}
+
+.hero-gradiente {
+    background-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.06) 69.2%,
+        #000000 100%
+    ); /* taste-skill-ignore: véu neutro inferior sobre a colagem, conforme Figma */
 }
 
 /* ============================================================
