@@ -28,39 +28,39 @@ const HeroSection = () => {
                 src='/ujhessie-hero-bg.png'
                 alt=''
                 aria-hidden='true'
-                className='absolute inset-0 h-full w-full select-none object-cover object-center'
+                className='hero-fundo-assenta absolute inset-0 h-full w-full select-none object-cover object-center'
             />
 
             {/* Conteúdo ancorado no rodapé do hero */}
             <div className='absolute inset-x-0 bottom-0 flex flex-col items-center px-4 pb-12 sm:pb-16 lg:px-6 lg:pb-[114px]'>
-                {/* Cópia sólida do título (fica atrás do retrato) + cópia vazada (na frente) */}
+                {/* Título recortado pelo retrato: máscara sólida atrás, máscara vazada na frente */}
                 <div className='relative w-fit'>
-                    <h1
-                        className='hero-titulo hero-entrada relative z-10'
-                        style={{ "--reveal-i": 1 }}
-                    >
-                        Jesse Rodrigues
-                    </h1>
+                    <div className='hero-titulo-mascara relative z-10'>
+                        <h1 className='hero-titulo hero-titulo-assenta block'>
+                            Jesse Rodrigues
+                        </h1>
+                    </div>
 
-                    <span
+                    <div
                         aria-hidden='true'
-                        className='hero-titulo hero-titulo-contorno hero-entrada absolute inset-0 z-30'
-                        style={{ "--reveal-i": 1 }}
+                        className='hero-titulo-mascara hero-titulo-mascara-frente absolute inset-0 z-30'
                     >
-                        Jesse Rodrigues
-                    </span>
+                        <span className='hero-titulo hero-titulo-contorno hero-titulo-assenta block'>
+                            Jesse Rodrigues
+                        </span>
+                    </div>
                 </div>
 
                 <p
-                    className='hero-subtitulo hero-entrada relative z-50 mt-3 max-w-[21rem] text-balance text-center text-cinza sm:max-w-none lg:mt-[9px]'
-                    style={{ "--reveal-i": 2 }}
+                    className='hero-subtitulo hero-conteudo-assenta relative z-50 mt-3 max-w-[21rem] text-balance text-center text-cinza sm:max-w-none lg:mt-[9px]'
+                    style={{ "--hero-atraso": "460ms" }}
                 >
                     Tecnologia E Soluções Para Transformar Ideias Em Resultados.
                 </p>
 
                 <div
-                    className='hero-entrada relative z-50 mt-4 sm:mt-5 lg:mt-[19px]'
-                    style={{ "--reveal-i": 3 }}
+                    className='hero-conteudo-assenta relative z-50 mt-4 sm:mt-5 lg:mt-[19px]'
+                    style={{ "--hero-atraso": "520ms" }}
                 >
                     <a
                         href='#sobre-mim'
@@ -81,8 +81,7 @@ const HeroSection = () => {
             <img
                 src='/ujhessie-hero-jesse.png'
                 alt='Jesse Rodrigues'
-                className='hero-entrada pointer-events-none absolute bottom-0 left-1/2 z-20 aspect-square w-[120vw] max-w-[min(92.5svh,560px)] -translate-x-1/2 select-none object-contain sm:w-[90vw] sm:max-w-[min(92.5svh,640px)] md:h-[min(92.5svh,758px)] md:w-auto md:max-w-none'
-                style={{ "--reveal-i": 0 }}
+                className='hero-retrato-assenta pointer-events-none absolute bottom-0 left-1/2 z-20 aspect-square w-[120vw] max-w-[min(92.5svh,560px)] -translate-x-1/2 select-none object-contain sm:w-[90vw] sm:max-w-[min(92.5svh,640px)] md:h-[min(92.5svh,758px)] md:w-auto md:max-w-none'
             />
 
             {/* Véu inferior do Figma */}

@@ -180,6 +180,86 @@ article[id] {
     ); /* taste-skill-ignore: véu neutro inferior sobre a colagem, conforme Figma */
 }
 
+/* Entrada do hero: o título sobe da máscara, o retrato assenta e o conteúdo acompanha */
+@keyframes heroTituloSobe {
+    from {
+        transform: translateY(110%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroContornoSurge {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes heroConteudoAssenta {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroImagemAssenta {
+    from {
+        transform: scale(1.04);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes heroRetratoAssenta {
+    from {
+        transform: scale(1.05);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+.hero-titulo-mascara {
+    overflow: hidden;
+    padding-inline: 6px; /* respiro para o contorno do título não ser cortado */
+}
+
+.hero-titulo-assenta {
+    animation: heroTituloSobe 700ms cubic-bezier(0.22, 1, 0.36, 1) 80ms
+        backwards;
+}
+
+.hero-titulo-mascara-frente {
+    animation: heroContornoSurge 460ms cubic-bezier(0.22, 1, 0.36, 1) 420ms
+        backwards;
+}
+
+.hero-conteudo-assenta {
+    animation: heroConteudoAssenta 520ms cubic-bezier(0.22, 1, 0.36, 1)
+        var(--hero-atraso, 460ms) backwards;
+}
+
+.hero-fundo-assenta {
+    animation: heroImagemAssenta 1100ms cubic-bezier(0.22, 1, 0.36, 1)
+        backwards;
+    transform-origin: center;
+}
+
+.hero-retrato-assenta {
+    animation: heroRetratoAssenta 1100ms cubic-bezier(0.22, 1, 0.36, 1)
+        backwards;
+    transform-origin: 50% 100%;
+}
+
 /* ============================================================
    Animações do sistema (originais)
    ============================================================ */
@@ -340,6 +420,11 @@ summary:focus-visible {
     .animate-fade-in-up,
     .hero-entrada,
     .hero-galeria-entrada,
+    .hero-titulo-assenta,
+    .hero-titulo-mascara-frente,
+    .hero-conteudo-assenta,
+    .hero-fundo-assenta,
+    .hero-retrato-assenta,
     .reveal,
     .reveal .reveal-mockup {
         animation: none !important;
