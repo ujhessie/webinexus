@@ -15,8 +15,9 @@ Marque `[x]` ao concluir e, se quiser, registre embaixo do item o que foi feito.
     - Feito: header, CTA e footer do Ujhessie usam `https://wa.me/5598988740103` — (98) 98874-0103.
 - [x] Corrigir o `CTAQuemSomos` usado no Portfólio do Ujhessie: hoje ele manda para o WhatsApp da Web iNexus.
     - Feito: o `CTAQuemSomos` já aponta para `https://wa.me/5598988740103`, o mesmo número real do Ujhessie (falta só centralizar o número, item acima).
-- [ ] Revisar o `HeroInterno` (`src/componentes/Compartilhados.jsx`): ainda usa visual da Web iNexus (fundo `/bg.png` roxo) e também é usado no Ujhessie. O `CTAQuemSomos` já ganhou a variante `mono` usada pelo Ujhessie.
-- [ ] Continuar o tema preto e branco do Ujhessie nas demais páginas: `/portfolio` (selo e título do `HeroInterno`, que ainda estão roxos) e página de projeto (selos de tag, ícones e links ainda com roxo). Os cards, filtros, footer e CTA já seguem o padrão monocromático nessas páginas.
+- [x] Revisar o `HeroInterno` (`src/componentes/Compartilhados.jsx`): ainda usa visual da Web iNexus (fundo `/bg.png` roxo) e também é usado no Ujhessie. O `CTAQuemSomos` já ganhou a variante `mono` usada pelo Ujhessie.
+    - Feito: `HeroInterno` ganhou `variante="mono"` (fundo escuro com grade e brilho neutro, badge mono e destaque prata), usada no `/portfolio` do Ujhessie; o padrão da Web iNexus continua igual.
+- [ ] Continuar o tema preto e branco do Ujhessie na página de projeto individual (`/projetos/:id`): selos de tag, ícones e links ainda com roxo. A página `/portfolio` já está toda em P&B (hero, cards, filtros, footer e CTA).
 
 ## 2. Arquivos gigantes
 
@@ -72,3 +73,5 @@ Marque `[x]` ao concluir e, se quiser, registre embaixo do item o que foi feito.
 - [x] `Botao`: links para arquivos (com extensão ou atributo `download`) viram `<a>` comum em vez de `<Link>` do router, permitindo baixar o currículo em PDF.
 - [x] Título da aba e favicon por site: `config.js` em cada site (`webinexus`, `ujhessie`, `admin_local`, `design_system`) com `titulo` e `favicon`; o `App.jsx` aplica os dois ao site ativo (domínio em produção ou seletor local). Favicons em `public/favicon-webinexus.svg` e `public/favicon-ujhessie.svg`; `index.html` usa o da Web iNexus como padrão inicial.
 - [x] Currículo em PDF anexado em `public/curriculo-jesse-rodrigues.pdf` — o botão "Baixar currículo" da página `/sobre` baixa o arquivo.
+- [x] `/portfolio` do Ujhessie em preto e branco: `HeroInterno` com `variante="mono"` (fundo escuro do `/sobre` com grade e brilho neutro, selo mono, destaque do título em degradê prata). Classes `hero-mono-fundo` / `hero-mono-grade` renomeadas de `hero-sobre-*` e reaproveitadas nos dois heroes; Design System atualizado.
+- [x] LinkedIn adicionado à coluna Contato do rodapé do Ujhessie (`in/jesserodrigues4502`), ao lado de WhatsApp e e-mail.

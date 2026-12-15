@@ -1157,12 +1157,13 @@ import { FaWhatsapp } from "react-icons/fa";
                     <ComponentDocCard
                         nome="HeroInterno"
                         arquivo="src/componentes/Compartilhados.jsx"
-                        descricao="Hero de página interna com fundo próprio, véu, brilhos opcionais, badge, título com destaque em gradiente (.grad-texto-hero), parágrafo, ações e slot de conteúdo extra. Títulos e blocos já nascem com .reveal."
+                        descricao="Hero de página interna com fundo próprio, véu, brilhos opcionais, badge, título com destaque em gradiente (.grad-texto-hero), parágrafo, ações e slot de conteúdo extra. Títulos e blocos já nascem com .reveal. A variante mono (usada no Ujhessie) troca o bg.png roxo por fundo escuro com grade e brilho neutro (.hero-mono-fundo / .hero-mono-grade no CSS do site), o badge vira mono e o destaque do título ganha degradê prata (.grad-texto-hero-mono)."
                         copiado={copiado}
                         aoCopiar={copiarTexto}
                         codigoJSX={`import { HeroInterno } from "../componentes/Compartilhados.jsx";
 import { Botao } from "../componentes/ui/Botao/Botao.jsx";
 
+// Padrão (Web iNexus)
 <HeroInterno
     badge="NOSSOS SERVIÇOS"
     titulo="Soluções que"
@@ -1170,6 +1171,15 @@ import { Botao } from "../componentes/ui/Botao/Botao.jsx";
     paragrafo="Cada projeto começa pelo seu problema real."
     acoes={<Botao textoCTA="Ver serviços" />}
     extras={<p className="text-sm text-zinc-400">Conteúdo opcional abaixo das ações</p>}
+/>
+
+// Variante mono (Ujhessie)
+<HeroInterno
+    variante="mono"
+    badge="MEUS TRABALHOS"
+    titulo="Projetos que eu"
+    destaque="coloquei no ar."
+    paragrafo="Sites, sistemas, automações e peças de design."
 />`}
                         props={[
                             { nome: "badge", tipo: "string", padrao: "-", desc: "Texto do Badge acima do título" },
@@ -1179,6 +1189,7 @@ import { Botao } from "../componentes/ui/Botao/Botao.jsx";
                             { nome: "acoes", tipo: "ReactNode", padrao: "null", desc: "Botões do hero (empilham no mobile)" },
                             { nome: "extras", tipo: "ReactNode", padrao: "null", desc: "Conteúdo opcional abaixo das ações" },
                             { nome: "brilhos", tipo: "boolean", padrao: "true", desc: "Brilhos decorativos de fundo" },
+                            { nome: "variante", tipo: "'padrao' | 'mono'", padrao: "'padrao'", desc: "Padrão usa bg.png e destaque roxo; mono usa fundo escuro com grade, badge mono e destaque prata (classes no CSS do Ujhessie)" },
                         ]}
                     >
                         <HeroInterno

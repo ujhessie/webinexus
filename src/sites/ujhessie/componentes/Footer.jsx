@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
 import { ArrowUp, Mail } from "lucide-react";
 
 const linksNavegacao = [
@@ -14,6 +14,8 @@ const contato = {
     whatsappTexto: "(98) 98874-0103",
     email: "mailto:juniorrodrigues4502@gmail.com",
     emailTexto: "juniorrodrigues4502@gmail.com",
+    linkedin: "https://www.linkedin.com/in/jesserodrigues4502",
+    linkedinTexto: "in/jesserodrigues4502",
 };
 
 const classeLink =
@@ -114,6 +116,24 @@ export const Footer = () => {
                                     </span>
                                     <span className='min-w-0 break-all pt-1.5 text-sm text-white/65 transition-colors group-hover:text-white sm:pt-2 sm:text-base'>
                                         {contato.emailTexto}
+                                    </span>
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href={contato.linkedin}
+                                    target='_blank'
+                                    rel='noopener noreferrer'
+                                    className='button-press group inline-flex items-center gap-3 rounded-lg'
+                                >
+                                    <span className={classeIcone}>
+                                        <FaLinkedinIn
+                                            className='h-4 w-4'
+                                            aria-hidden='true'
+                                        />
+                                    </span>
+                                    <span className='text-sm text-white/65 transition-colors group-hover:text-white sm:text-base'>
+                                        {contato.linkedinTexto}
                                     </span>
                                 </a>
                             </li>

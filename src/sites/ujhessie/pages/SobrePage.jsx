@@ -66,11 +66,11 @@ export const SobrePage = () => {
 };
 
 const HeroSobre = () => (
-    <section className='hero-sobre-fundo relative isolate overflow-hidden bg-[#06010d] pt-32 pb-20 sm:pt-36 lg:pt-44 lg:pb-28'>
+    <section className='hero-mono-fundo relative isolate overflow-hidden bg-[#06010d] pt-32 pb-20 sm:pt-36 lg:pt-44 lg:pb-28'>
         {/* Grade discreta que some nas bordas + brilho neutro no canto */}
         <div
             aria-hidden='true'
-            className='hero-sobre-grade pointer-events-none absolute inset-0 -z-10'
+            className='hero-mono-grade pointer-events-none absolute inset-0 -z-10'
         />
         <div
             aria-hidden='true'

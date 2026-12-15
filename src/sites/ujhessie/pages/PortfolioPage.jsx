@@ -8,6 +8,7 @@ export const PortfolioPage = () => {
     return (
         <>
             <HeroInterno
+                variante='mono'
                 badge='MEUS TRABALHOS'
                 titulo='Projetos que eu'
                 destaque='coloquei no ar.'
