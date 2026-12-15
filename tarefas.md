@@ -17,7 +17,6 @@ Marque `[x]` ao concluir e, se quiser, registre embaixo do item o que foi feito.
     - Feito: o `CTAQuemSomos` já aponta para `https://wa.me/5598988740103`, o mesmo número real do Ujhessie (falta só centralizar o número, item acima).
 - [ ] Revisar o `HeroInterno` (`src/componentes/Compartilhados.jsx`): ainda usa visual da Web iNexus (fundo `/bg.png` roxo) e também é usado no Ujhessie. O `CTAQuemSomos` já ganhou a variante `mono` usada pelo Ujhessie.
 - [ ] Continuar o tema preto e branco do Ujhessie nas demais páginas: `/portfolio` (selo e título do `HeroInterno`, que ainda estão roxos) e página de projeto (selos de tag, ícones e links ainda com roxo). Os cards, filtros, footer e CTA já seguem o padrão monocromático nessas páginas.
-- [ ] Anexar o PDF do currículo em `public/curriculo-jesse-rodrigues.pdf` — o botão "Baixar currículo" da página `/sobre` já aponta para esse arquivo e o download passa a funcionar assim que ele existir.
 
 ## 2. Arquivos gigantes
 
@@ -72,3 +71,4 @@ Marque `[x]` ao concluir e, se quiser, registre embaixo do item o que foi feito.
 - [x] Seção "Sobre mim" da Home simplificada: 1 parágrafo, destaques em pílulas e botões "Meus trabalhos" (`/portfolio`) e "Mais sobre mim" (`/sobre`).
 - [x] `Botao`: links para arquivos (com extensão ou atributo `download`) viram `<a>` comum em vez de `<Link>` do router, permitindo baixar o currículo em PDF.
 - [x] Título da aba e favicon por site: `config.js` em cada site (`webinexus`, `ujhessie`, `admin_local`, `design_system`) com `titulo` e `favicon`; o `App.jsx` aplica os dois ao site ativo (domínio em produção ou seletor local). Favicons em `public/favicon-webinexus.svg` e `public/favicon-ujhessie.svg`; `index.html` usa o da Web iNexus como padrão inicial.
+- [x] Currículo em PDF anexado em `public/curriculo-jesse-rodrigues.pdf` — o botão "Baixar currículo" da página `/sobre` baixa o arquivo.
