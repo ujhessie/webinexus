@@ -10,7 +10,7 @@ import {
 
 const linksHeader = {
     Início: "/#inicio",
-    "Quem eu sou": "/#sobre-mim",
+    "Quem eu sou": "/sobre",
     "Meus trabalhos": "/portfolio",
     Contatos: "/#contato",
 };
@@ -24,6 +24,7 @@ const configCTA = {
 // Design system e 404 não têm hero e mantêm a faixa escura sólida.
 const temHeroNoTopo = (pathname) =>
     pathname === "/" ||
+    pathname === "/sobre" ||
     pathname === "/portfolio" ||
     pathname.startsWith("/projetos/");
 

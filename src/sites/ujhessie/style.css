@@ -222,6 +222,33 @@
     box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
 }
 
+/* Hero da página /sobre: fundo escuro com brilho neutro e grade que some nas bordas */
+[data-site="ujhessie"] .hero-sobre-fundo {
+    background-image:
+        radial-gradient(
+            60% 70% at 85% 0%,
+            rgba(255, 255, 255, 0.09),
+            transparent 65%
+        ),
+        linear-gradient(to bottom, #0a0812, #06010d);
+}
+[data-site="ujhessie"] .hero-sobre-grade {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(
+        ellipse 75% 65% at 50% 0%,
+        #000 25%,
+        transparent 78%
+    );
+    mask-image: radial-gradient(
+        ellipse 75% 65% at 50% 0%,
+        #000 25%,
+        transparent 78%
+    );
+}
+
 @media (prefers-reduced-motion: reduce) {
     [data-site="ujhessie"] .hero-titulo-assenta,
     [data-site="ujhessie"] .hero-titulo-mascara-frente,

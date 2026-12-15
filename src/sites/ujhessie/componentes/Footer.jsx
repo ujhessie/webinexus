@@ -4,7 +4,7 @@ import { ArrowUp, Mail } from "lucide-react";
 
 const linksNavegacao = [
     { texto: "Início", href: "/#inicio" },
-    { texto: "Quem eu sou", href: "/#sobre-mim" },
+    { texto: "Quem eu sou", href: "/sobre" },
     { texto: "Meus trabalhos", href: "/portfolio" },
     { texto: "Contatos", href: "/#contato" },
 ];

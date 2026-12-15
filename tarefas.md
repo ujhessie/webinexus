@@ -7,8 +7,9 @@ Marque `[x]` ao concluir e, se quiser, registre embaixo do item o que foi feito.
 
 ## 1. Configuração por site (prioridade alta)
 
-- [ ] Criar `src/sites/<site>/config.js` com nome, título da aba, descrição, favicon, WhatsApp, Instagram e links.
-- [ ] Aplicar título, descrição e favicon do site ativo no `App.jsx` — hoje o `index.html` está fixo na Web iNexus ("Web iNexus — Soluções para quem quer evoluir"), então o domínio do Ujhessie e o seletor local mostram a aba errada.
+- [x] Criar `src/sites/<site>/config.js` com nome, título da aba, descrição, favicon, WhatsApp, Instagram e links.
+    - Feito (parcial): cada site já tem seu `config.js` com `titulo` e `favicon`; falta completar com descrição, WhatsApp, Instagram e links.
+- [ ] Aplicar a descrição (`meta description`) do site ativo no `App.jsx` — o título da aba e o favicon já são aplicados a partir do `config.js` de cada site.
 - [ ] Centralizar o WhatsApp da Web iNexus (`5598988740103`), repetido em `Header`, `Footer`, `Compartilhados`, `PaginaProjeto` e nas páginas.
 - [x] Trocar o WhatsApp placeholder do Ujhessie (`5500000000000` em `src/sites/ujhessie/index.jsx`) pelo número real.
     - Feito: header, CTA e footer do Ujhessie usam `https://wa.me/5598988740103` — (98) 98874-0103.
@@ -16,6 +17,7 @@ Marque `[x]` ao concluir e, se quiser, registre embaixo do item o que foi feito.
     - Feito: o `CTAQuemSomos` já aponta para `https://wa.me/5598988740103`, o mesmo número real do Ujhessie (falta só centralizar o número, item acima).
 - [ ] Revisar o `HeroInterno` (`src/componentes/Compartilhados.jsx`): ainda usa visual da Web iNexus (fundo `/bg.png` roxo) e também é usado no Ujhessie. O `CTAQuemSomos` já ganhou a variante `mono` usada pelo Ujhessie.
 - [ ] Continuar o tema preto e branco do Ujhessie nas demais páginas: `/portfolio` (selo e título do `HeroInterno`, que ainda estão roxos) e página de projeto (selos de tag, ícones e links ainda com roxo). Os cards, filtros, footer e CTA já seguem o padrão monocromático nessas páginas.
+- [ ] Anexar o PDF do currículo em `public/curriculo-jesse-rodrigues.pdf` — o botão "Baixar currículo" da página `/sobre` já aponta para esse arquivo e o download passa a funcionar assim que ele existir.
 
 ## 2. Arquivos gigantes
 
@@ -66,3 +68,7 @@ Marque `[x]` ao concluir e, se quiser, registre embaixo do item o que foi feito.
 - [x] Separar o CSS global do CSS de cada site: `src/sites/ujhessie/style.css` e `src/sites/webinexus/style.css`, escopados por `[data-site="..."]`, com o `data-site` do `body` definido no `App.jsx`.
 - [x] Criar o footer próprio do Ujhessie (`src/sites/ujhessie/componentes/Footer.jsx`), preto e branco, com navegação, WhatsApp, e-mail, copyright e "Voltar ao topo".
 - [x] Tema monocromático da Home do Ujhessie: variantes `mono` em `Botao`, `Badge` e `CTAQuemSomos`, faixas de marquee em P&B, filtros e cards sem roxo, foco do teclado branco e imagens mantidas nas cores originais.
+- [x] Nova página `/sobre` do Ujhessie em preto e branco: hero próprio, quem sou + contatos, ferramentas e tecnologias em pílulas, linha do tempo de experiências, formação, cursos, idioma e botão "Baixar currículo". Conteúdo centralizado em `src/sites/ujhessie/dadosSobre.js`; menu e rodapé "Quem eu sou" agora abrem `/sobre`.
+- [x] Seção "Sobre mim" da Home simplificada: 1 parágrafo, destaques em pílulas e botões "Meus trabalhos" (`/portfolio`) e "Mais sobre mim" (`/sobre`).
+- [x] `Botao`: links para arquivos (com extensão ou atributo `download`) viram `<a>` comum em vez de `<Link>` do router, permitindo baixar o currículo em PDF.
+- [x] Título da aba e favicon por site: `config.js` em cada site (`webinexus`, `ujhessie`, `admin_local`, `design_system`) com `titulo` e `favicon`; o `App.jsx` aplica os dois ao site ativo (domínio em produção ou seletor local). Favicons em `public/favicon-webinexus.svg` e `public/favicon-ujhessie.svg`; `index.html` usa o da Web iNexus como padrão inicial.

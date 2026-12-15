@@ -2,6 +2,7 @@ import { createBrowserRouter } from "react-router-dom";
 import { UjhessieSite } from "./index";
 import { HomePage } from "./pages/HomePage/HomePage";
 import { PortfolioPage } from "./pages/PortfolioPage";
+import { SobrePage } from "./pages/SobrePage";
 import { PaginaProjeto } from "../../componentes/layout/PaginaProjeto/PaginaProjeto";
 import { DesignSystemSite } from "../design_system/index";
 import { ctaQuemSomos } from "./ctaQuemSomos";
@@ -14,6 +15,10 @@ export const rotasUjhessie = createBrowserRouter([
             {
                 index: true,
                 element: <HomePage />,
+            },
+            {
+                path: "/sobre",
+                element: <SobrePage />,
             },
             {
                 path: "/portfolio",

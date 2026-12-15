@@ -54,8 +54,16 @@ export const Botao = ({
 
     const classeFinal = `${classeGlobal} ${classeTipoBotao} ${className}`;
 
-    // Rota interna → <Link> do router (navegação SPA sem recarregar a página)
-    if (typeof href === "string" && href.startsWith("/")) {
+    // Rota interna → <Link> do router (navegação SPA sem recarregar a página).
+    // Arquivos (ex.: /curriculo.pdf) e links com download continuam como <a> comum,
+    // senão o router tentaria abrir o arquivo como se fosse uma página do site.
+    const hrefTexto = typeof href === "string" ? href : "";
+    const ehArquivo = /\.[a-z0-9]{2,5}(?:[?#]|$)/i.test(hrefTexto);
+    if (
+        hrefTexto.startsWith("/") &&
+        !ehArquivo &&
+        props.download === undefined
+    ) {
         return (
             <Link to={href} id={id} className={classeFinal} {...props}>
                 {conteudo}

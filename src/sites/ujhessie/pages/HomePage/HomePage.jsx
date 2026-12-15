@@ -5,6 +5,7 @@ import { Marquee } from "../../../../componentes/ui/Marquee/Marquee";
 import { GaleriaProjetos } from "../../../../componentes/layout/GaleriaProjetos/GaleriaProjetos";
 import { CTAQuemSomos } from "../../../../componentes/Compartilhados";
 import { ctaQuemSomos } from "../../ctaQuemSomos";
+import { destaquesSobre } from "../../dadosSobre";
 
 export const HomePage = () => {
     return (
@@ -120,11 +121,12 @@ const MarqueeSection = ({ reverse = false }) => {
     );
 };
 
+// Seção resumida: o perfil completo fica na página /sobre
 const SobreMimSection = () => {
     return (
-        <section id='sobre-mim' className=' w-full  py-30'>
-            <div className='mx-auto content-section flex-col flex  lg:grid grid-cols-2   items-center justify-between gap-8 lg:flex-row lg:gap-12'>
-                <div className='div-img relative overflow-hidden rounded-2xl border border-white/15 bg-white/[0.03] p-1 h-full reveal'>
+        <section id='sobre-mim' className='w-full py-20 lg:py-28'>
+            <div className='content-section grid items-center gap-8 lg:grid-cols-2 lg:gap-12'>
+                <div className='div-img reveal relative h-full overflow-hidden rounded-2xl border border-white/15 bg-white/[0.03] p-1'>
                     <img
                         src='/jesse.png'
                         alt='Jesse Rodrigues'
@@ -132,7 +134,7 @@ const SobreMimSection = () => {
                     />
                 </div>
 
-                <div className='w-full '>
+                <div className='w-full'>
                     <div className='reveal'>
                         <Badge textoBadge='Sobre mim' variante='mono' />
                     </div>
@@ -144,41 +146,42 @@ const SobreMimSection = () => {
                         </span>
                     </h2>
 
-                    <div
-                        className='mt-6 space-y-5 text-base leading-snug text-zinc-200 sm:text-lg reveal'
+                    <p
+                        className='reveal mt-6 max-w-xl text-base leading-snug text-zinc-200 sm:text-lg'
                         style={{ "--reveal-i": 2 }}
                     >
-                        <p>
-                            Sou um profissional versátil, com experiência em
-                            tecnologia, administração e design. Ao longo da
-                            minha trajetória, desenvolvi mais de 200 projetos e
-                            adquiri experiência com sistemas, sites, soluções
-                            digitais, design, atendimento e organização de
-                            processos.
-                        </p>
+                        Sou um profissional versátil, com experiência em
+                        tecnologia, administração e design. Já desenvolvi mais
+                        de 200 projetos e combino essas áreas para organizar
+                        processos, resolver problemas e entregar soluções que
+                        funcionam na prática.
+                    </p>
 
-                        <p>
-                            Minha principal característica é a capacidade de
-                            aprender e me adaptar rapidamente a diferentes
-                            ambientes e desafios. Combino conhecimentos de
-                            tecnologia e experiência administrativa para
-                            encontrar soluções práticas, organizar processos e
-                            tornar as atividades mais eficientes.
-                        </p>
-
-                        <p>
-                            Busco oportunidades em que possa contribuir com
-                            minhas diferentes habilidades, continuar aprendendo
-                            e assumir novos desafios.
-                        </p>
-                    </div>
+                    <ul
+                        className='reveal mt-6 flex flex-wrap gap-2'
+                        style={{ "--reveal-i": 3 }}
+                        aria-label='Destaques'
+                    >
+                        {destaquesSobre.map((destaque) => (
+                            <li
+                                key={destaque}
+                                className='inline-flex items-center rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-white/80 sm:text-sm'
+                            >
+                                {destaque}
+                            </li>
+                        ))}
+                    </ul>
 
                     <div
-                        className='mt-8 flex flex-wrap items-center gap-4 sm:gap-5 reveal'
-                        style={{ "--reveal-i": 3 }}
+                        className='reveal mt-8 flex flex-wrap items-center gap-4 sm:gap-5'
+                        style={{ "--reveal-i": 4 }}
                     >
-                        <Botao tipoBotao='mono'>Meus trabalhos</Botao>
-                        <Botao tipoBotao='secundario'>Mais sobre mim</Botao>
+                        <Botao href='/portfolio' tipoBotao='mono'>
+                            Meus trabalhos
+                        </Botao>
+                        <Botao href='/sobre' tipoBotao='secundario'>
+                            Mais sobre mim
+                        </Botao>
                     </div>
                 </div>
             </div>

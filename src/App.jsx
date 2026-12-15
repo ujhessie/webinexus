@@ -6,6 +6,10 @@ import { rotasWebInexus } from "./sites/webinexus/routes.jsx";
 import { rotasAdmin_local } from "./sites/admin_local/routes.jsx";
 import { rotasDesignSystem } from "./sites/design_system/routes.jsx";
 import { SeletorSiteLocal } from "./componentes/ui/SeletorSiteLocal.jsx";
+import { configWebInexus } from "./sites/webinexus/config.js";
+import { configUjhessie } from "./sites/ujhessie/config.js";
+import { configAdminLocal } from "./sites/admin_local/config.js";
+import { configDesignSystem } from "./sites/design_system/config.js";
 
 const rotasProducao = {
     "ujhessie.vercel.app": rotasUjhessie,
@@ -23,6 +27,26 @@ const rotasDisponiveis = {
 const sitesProducao = {
     "ujhessie.vercel.app": "ujhessie",
     "webinexus.vercel.app": "webinexus",
+};
+
+// Título da aba e favicon de cada site (editáveis em src/sites/<site>/config.js)
+const configsSites = {
+    webinexus: configWebInexus,
+    ujhessie: configUjhessie,
+    admin_local: configAdminLocal,
+    design_system: configDesignSystem,
+};
+
+// Atualiza (ou cria) a tag <link rel="icon"> do index.html com o favicon do site ativo
+const atualizarFavicon = (href) => {
+    let link = document.querySelector('link[rel~="icon"]');
+    if (!link) {
+        link = document.createElement("link");
+        link.rel = "icon";
+        document.head.appendChild(link);
+    }
+    link.type = href.endsWith(".svg") ? "image/svg+xml" : "image/png";
+    link.href = href;
 };
 
 export const App = () => {
@@ -56,8 +80,13 @@ export const App = () => {
             : "webinexus"
         : sitesProducao[window.location.hostname] || "webinexus";
 
+    // Marca o site ativo no body (CSS) e aplica o título da aba e o favicon do site
     useLayoutEffect(() => {
         document.body.dataset.site = nomeSiteAtivo;
+
+        const config = configsSites[nomeSiteAtivo] || configWebInexus;
+        document.title = config.titulo;
+        atualizarFavicon(config.favicon);
     }, [nomeSiteAtivo]);
 
     return (
