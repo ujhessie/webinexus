@@ -15,7 +15,7 @@ export const GaleriaProjetos = ({ limite }) => {
     return (
         <div>
             {/* Filtros — no mobile é uma linha só que desliza com o dedo */}
-            <div className='flex flex-nowrap lg:inline-flex lg:flex-wrap overflow-x-auto lg:overflow-visible gap-1.5 bg-white rounded-full py-2 px-2 sm:px-3 mb-6 max-w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
+            <div className='galeria-filtros flex flex-nowrap lg:inline-flex lg:flex-wrap overflow-x-auto lg:overflow-visible gap-1.5 bg-white rounded-full py-2 px-2 sm:px-3 mb-6 max-w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
                 <span className='hidden lg:flex items-center gap-2 px-3 text-preto-escuro/70 font-titulo text-sm shrink-0'>
                     <SlidersHorizontal className='w-4 h-4 text-roxo-escuro' />
                     Filtrar

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useLayoutEffect, useState } from "react";
 import { RouterProvider } from "react-router-dom";
 import { ProjetosProvider } from "./contexts/ProjetosProvider.jsx";
 import { rotasUjhessie } from "./sites/ujhessie/routes.jsx";
@@ -19,8 +19,17 @@ const rotasDisponiveis = {
     design_system: rotasDesignSystem,
 };
 
+// Nome do site em produção (domínio → data-site no body, usado pelo CSS de cada site)
+const sitesProducao = {
+    "ujhessie.vercel.app": "ujhessie",
+    "webinexus.vercel.app": "webinexus",
+};
+
 export const App = () => {
+    // Em desenvolvimento (inclusive acessando pelo IP da rede local, ex.: celular),
+    // usa o seletor de sites. Em produção, o domínio decide o site.
     const ehAmbienteLocal =
+        import.meta.env.DEV ||
         window.location.hostname === "localhost" ||
         window.location.hostname === "127.0.0.1";
 
@@ -39,6 +48,17 @@ export const App = () => {
     const router = ehAmbienteLocal
         ? rotasDisponiveis[siteLocalAtivo] || rotasWebInexus
         : rotasProducao[window.location.hostname] || rotasWebInexus;
+
+    // Marca no body qual site está ativo. O CSS de cada site só vale dentro do seu data-site.
+    const nomeSiteAtivo = ehAmbienteLocal
+        ? rotasDisponiveis[siteLocalAtivo]
+            ? siteLocalAtivo
+            : "webinexus"
+        : sitesProducao[window.location.hostname] || "webinexus";
+
+    useLayoutEffect(() => {
+        document.body.dataset.site = nomeSiteAtivo;
+    }, [nomeSiteAtivo]);
 
     return (
         <ProjetosProvider>

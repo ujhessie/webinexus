@@ -8,14 +8,19 @@ const WHATSAPP = "https://wa.me/5598988740103";
 /* CTA final compartilhado: Home, Serviços, Quem Somos e Portfólio.
    As props são opcionais — o padrão é o texto da Web iNexus. */
 export const CTAQuemSomos = ({
+    id,
+    variante = "padrao",
     badge = "Vamos construir juntos",
     titulo = "Precisa de um projeto personalizado?",
     texto = "Conte o que você tem em mente. A gente entende o seu negócio e mostra o caminho — sem enrolação e sem compromisso.",
     textoBotao = "FALAR NO WHATSAPP",
-}) => (
-    <section className='py-20 lg:py-28 bg-preto-escuro'>
+}) => {
+    const mono = variante === "mono";
+
+    return (
+    <section id={id} className='py-20 lg:py-28 bg-preto-escuro'>
         <div className='content-section'>
-            <div className='relative overflow-hidden grad-cta sombra-cta rounded-3xl sm:rounded-[36px] p-8 sm:p-14 lg:p-16 text-center reveal'>
+            <div className={`relative overflow-hidden rounded-3xl sm:rounded-[36px] p-8 sm:p-14 lg:p-16 text-center reveal ${mono ? "cta-mono" : "grad-cta sombra-cta"}`}>
                 <div className='absolute -top-16 -left-16 w-64 h-64 bg-white/15 blur-3xl rounded-full pointer-events-none' />
                 <div className='absolute -bottom-20 -right-16 w-72 h-72 bg-black/25 blur-3xl rounded-full pointer-events-none' />
 
@@ -33,11 +38,15 @@ export const CTAQuemSomos = ({
                     <div className='flex justify-center'>
                         <Botao
                             href={WHATSAPP}
-                            tipoBotao='branco'
+                            tipoBotao={mono ? "mono" : "branco"}
                             target='_blank'
                             rel='noopener noreferrer'
                             iconCTA={<FaWhatsapp className='w-4 h-4' />}
-                            className='w-full sm:w-auto !text-[#7b1fe1] hover:!text-[#6510c4]'
+                            className={
+                                mono
+                                    ? "w-full sm:w-auto"
+                                    : "w-full sm:w-auto !text-[#7b1fe1] hover:!text-[#6510c4]"
+                            }
                         >
                             {textoBotao}
                         </Botao>
@@ -46,7 +55,8 @@ export const CTAQuemSomos = ({
             </div>
         </div>
     </section>
-);
+    );
+};
 
 /* Molde dos heroes internos (bg.png + scrim + brilhos) */
 export const HeroInterno = ({

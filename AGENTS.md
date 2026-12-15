@@ -6,6 +6,8 @@ O objetivo é manter o código simples, organizado, reutilizável e fácil de en
 
 **NUNCA rode `npm run build`** neste projeto — ainda estamos em desenvolvimento e o build não é necessário. Para validar o código, use apenas `npm run lint` e o dev server (`npm run dev`).
 
+**Tarefas pendentes**: o backlog de melhorias de organização, limpeza e manutenção fica em [`tarefas.md`](./tarefas.md). Consulte antes de planejar algo novo e marque as tarefas concluídas.
+
 ---
 
 ## 1. Simplicidade

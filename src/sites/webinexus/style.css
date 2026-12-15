@@ -1,0 +1,47 @@
+/* ============================================================
+   Estilos exclusivos do site Web iNexus
+   Escopados por [data-site="webinexus"] para não vazar para os
+   outros sites. O estilo global continua em style.css (raiz).
+   ============================================================ */
+
+/* Entrada imediata da Hero (acima da dobra, sem esperar IntersectionObserver) */
+@keyframes heroEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes heroGaleriaEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(36px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+[data-site="webinexus"] .hero-entrada {
+    animation: heroEntrada 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--reveal-i, 0) * 90ms);
+}
+
+[data-site="webinexus"] .hero-galeria-entrada {
+    animation: heroGaleriaEntrada 900ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-site="webinexus"] .hero-entrada,
+    [data-site="webinexus"] .hero-galeria-entrada {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

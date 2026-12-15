@@ -1,8 +1,8 @@
 import "./marquee.css";
 
-export const Marquee = ({ children, reverse = false }) => {
+export const Marquee = ({ children, reverse = false, className = "" }) => {
     return (
-        <div className='w-full grad-btn py-4 overflow-hidden'>
+        <div className={`w-full grad-btn py-4 overflow-hidden ${className}`}>
             <div
                 className={`marquee__track flex w-max gap-4 font-titulo text-xl text-white ${
                     reverse ? "marquee__track--reverse" : ""

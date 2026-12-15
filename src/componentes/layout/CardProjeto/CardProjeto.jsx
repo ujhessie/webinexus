@@ -59,7 +59,7 @@ export const CardProjeto = ({ id, basePath = "/projetos" }) => {
                             <h3 className='font-titulo text-white text-[15px] sm:text-base font-semibold leading-[120%] line-clamp-2'>
                                 {titulo}
                             </h3>
-                            <ArrowUpRight className='w-4 h-4 shrink-0 text-gray-500 transition-colors group-hover:text-roxo-claro' />
+                            <ArrowUpRight className='card-seta w-4 h-4 shrink-0 text-gray-500 transition-colors group-hover:text-roxo-claro' />
                         </div>
 
                         {temDescricao && (
@@ -90,7 +90,7 @@ export const CardProjeto = ({ id, basePath = "/projetos" }) => {
                     target='_blank'
                     rel='noopener noreferrer'
                     aria-label={`Visite ${titulo} ao vivo (abre em nova aba)`}
-                    className='absolute top-3 left-3 z-20 inline-flex items-center gap-2 rounded-full border border-white/15 bg-preto-escuro/85 px-3 py-1.5 font-titulo text-[11px] font-semibold text-white backdrop-blur-md transition-[transform,color,border-color] duration-300 group-hover:-translate-y-1.5 hover:border-emerald-400/60 hover:text-emerald-200'
+                    className='selo-ao-vivo absolute top-3 left-3 z-20 inline-flex items-center gap-2 rounded-full border border-white/15 bg-preto-escuro/85 px-3 py-1.5 font-titulo text-[11px] font-semibold text-white backdrop-blur-md transition-[transform,color,border-color] duration-300 group-hover:-translate-y-1.5 hover:border-emerald-400/60 hover:text-emerald-200'
                 >
                     <span className='relative flex h-2 w-2 shrink-0'>
                         <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none' />

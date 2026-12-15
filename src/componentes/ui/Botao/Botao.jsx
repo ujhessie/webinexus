@@ -23,10 +23,20 @@ export const Botao = ({
             "border border-[#8722ee] text-[#8722ee] hover:bg-[#8722ee]/10 hover:text-[#9732fa]",
 
         branco: "bg-white text-roxo-escuro hover:bg-neutral-100",
+
+        // Monocromático (tema preto e branco): fundo branco, texto e círculo do ícone pretos
+        mono: "bg-white text-black hover:bg-neutral-200",
     };
 
     const classeTipoBotao = tiposBotao[tipoBotao] ?? tiposBotao.primario;
     const ehBranco = tipoBotao === "branco";
+    const ehMono = tipoBotao === "mono";
+
+    const classeIcone = ehMono
+        ? "bg-black text-white"
+        : ehBranco
+          ? "bg-roxo-escuro text-white"
+          : "border border-white/40 bg-white/10";
 
     const conteudo = (
         <>
@@ -34,11 +44,7 @@ export const Botao = ({
             {textoCTA}
             {iconCTA ? (
                 <span
-                    className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${
-                        ehBranco
-                            ? "bg-roxo-escuro text-white"
-                            : "border border-white/40 bg-white/10"
-                    }`}
+                    className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${classeIcone}`}
                 >
                     {iconCTA}
                 </span>

@@ -2,6 +2,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { useProjetos } from "../../../contexts/ProjetosContext.jsx";
+import { CTAQuemSomos } from "../../Compartilhados.jsx";
 import {
     ArrowLeft,
     ExternalLink,
@@ -19,7 +20,8 @@ import {
 /* Componente Principal: Página Dinâmica do Projeto                  */
 /* ------------------------------------------------------------------ */
 
-export const PaginaProjeto = () => {
+// ctaProps: texto do CTA final (opcional). Sem ele, o CTAQuemSomos usa o padrão da Web iNexus.
+export const PaginaProjeto = ({ headerSobreposto = false, ctaProps = {} }) => {
     const { id } = useParams();
     const navigate = useNavigate();
     const { getProjetoPorId, getCategoria } = useProjetos();
@@ -40,7 +42,11 @@ export const PaginaProjeto = () => {
 
     if (!projeto) {
         return (
-            <main className='min-h-[70vh] flex items-center justify-center animate-fade-in'>
+            <main
+                className={`min-h-[70vh] flex items-center justify-center animate-fade-in ${
+                    headerSobreposto ? "pt-24 sm:pt-28 lg:pt-36" : ""
+                }`}
+            >
                 <div className='content-section py-20 text-center flex flex-col items-center'>
                     <div className='w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-4 text-roxo-principal'>
                         <FolderGit2 className='w-8 h-8' />
@@ -97,6 +103,7 @@ export const PaginaProjeto = () => {
                 categorias={categorias}
                 getCategoria={getCategoria}
                 onVoltar={voltarPaginaAnterior}
+                headerSobreposto={headerSobreposto}
             />
 
             {/* Conteúdo abaixo do banner ajustado com content-section */}
@@ -125,6 +132,9 @@ export const PaginaProjeto = () => {
                     </div>
                 </div>
             </div>
+
+            {/* CTA final global: aparece em todo projeto, com o texto do site (ctaProps) ou o padrão */}
+            <CTAQuemSomos {...ctaProps} />
         </article>
     );
 };
@@ -139,6 +149,7 @@ const BannerProjeto = ({
     categorias,
     getCategoria,
     onVoltar,
+    headerSobreposto = false,
 }) => {
     const [erroImagem, setErroImagem] = useState(false);
 
@@ -162,8 +173,16 @@ const BannerProjeto = ({
                 </div>
             )}
 
-            {/* Topo dentro do Banner: Botão de voltar e categoria */}
-            <div className='relative z-10 w-full pt-8 sm:pt-10'>
+            {/* Topo dentro do Banner: Botão de voltar e categoria.
+                Com header transparente por cima, o espaço no topo cresce para o
+                botão "Voltar" e a categoria ficarem abaixo do header. */}
+            <div
+                className={`relative z-10 w-full ${
+                    headerSobreposto
+                        ? "pt-24 sm:pt-28 lg:pt-36"
+                        : "pt-8 sm:pt-10"
+                }`}
+            >
                 <div className='content-section flex items-center justify-between'>
                     <button
                         type='button'

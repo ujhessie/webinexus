@@ -638,7 +638,7 @@ export const DesignSystemSite = () => {
                     <ComponentDocCard
                         nome="Botao"
                         arquivo="src/componentes/ui/Botao/Botao.jsx"
-                        descricao="Botão universal com 4 variantes (primário com .grad-btn + .sombra-btn, secundário em vidro, outline e branco para superfícies coloridas), feedback tátil .button-press, círculo para ícone CTA e SPA routing: um href iniciado em / renderiza <Link> do react-router."
+                        descricao="Botão universal com 5 variantes (primário com .grad-btn + .sombra-btn, secundário em vidro, outline, branco para superfícies coloridas e mono para o tema preto e branco: fundo branco, texto preto e círculo do ícone preto), feedback tátil .button-press, círculo para ícone CTA e SPA routing: um href iniciado em / renderiza <Link> do react-router."
                         copiado={copiado}
                         aoCopiar={copiarTexto}
                         codigoJSX={`import { Botao } from "../componentes/ui/Botao/Botao.jsx";
@@ -658,9 +658,14 @@ import { FaWhatsapp } from "react-icons/fa";
 <Botao tipoBotao="branco" iconCTA={<ArrowRight className="w-4 h-4 text-white" />}>
     <FaWhatsapp className="w-5 h-5 text-roxo-escuro" />
     <span>Quero Evoluir Meu Negócio</span>
+</Botao>
+
+// Variante Mono (tema preto e branco)
+<Botao tipoBotao="mono" iconCTA={<ArrowRight className="w-4 h-4" />}>
+    Ver todos os trabalhos
 </Botao>`}
                         props={[
-                            { nome: "tipoBotao", tipo: "'primario' | 'secundario' | 'outline' | 'branco'", padrao: "'primario'", desc: "Estilo visual do botão" },
+                            { nome: "tipoBotao", tipo: "'primario' | 'secundario' | 'outline' | 'branco' | 'mono'", padrao: "'primario'", desc: "Estilo visual do botão" },
                             { nome: "textoCTA", tipo: "string", padrao: "-", desc: "Texto exibido no botão" },
                             { nome: "iconCTA", tipo: "ReactNode", padrao: "null", desc: "Ícone exibido dentro do círculo estilizado à direita" },
                             { nome: "href", tipo: "string", padrao: "'#'", desc: "Link de destino (renderiza tag <a>)" },
@@ -689,6 +694,11 @@ import { FaWhatsapp } from "react-icons/fa";
                                     iconCTA={<ArrowRight className="w-4 h-4 text-white" />}
                                 />
                             </div>
+                            <Botao
+                                tipoBotao="mono"
+                                textoCTA="Botão Mono"
+                                iconCTA={<ArrowRight className="w-4 h-4" />}
+                            />
                         </div>
                     </ComponentDocCard>
 
@@ -696,7 +706,7 @@ import { FaWhatsapp } from "react-icons/fa";
                     <ComponentDocCard
                         nome="Badge"
                         arquivo="src/componentes/ui/Badge/Badge.jsx"
-                        descricao="Pílula de destaque com ícone Sparkles, borda fina e fundo translúcido da marca (sem blur). Variantes padrão (roxo) e branco (para fundos contrastantes/seções roxas), controle de uppercase e className extra para posicionamento."
+                        descricao="Pílula de destaque com ícone Sparkles, borda fina e fundo translúcido da marca (sem blur). Variantes padrão (roxo), branco (para fundos contrastantes/seções roxas) e mono (preto e branco, usada no Ujhessie), controle de uppercase e className extra para posicionamento."
                         copiado={copiado}
                         aoCopiar={copiarTexto}
                         codigoJSX={`import { Badge } from "../componentes/ui/Badge/Badge.jsx";
@@ -706,10 +716,13 @@ import { FaWhatsapp } from "react-icons/fa";
 <Badge textoBadge="PORTFÓLIO & PROJETOS" />
 
 // Variante Branca (para fundos roxos)
-<Badge variante="branco" uppercase={false} textoBadge="Para quem quer ir além!" />`}
+<Badge variante="branco" uppercase={false} textoBadge="Para quem quer ir além!" />
+
+// Variante Mono (tema preto e branco)
+<Badge variante="mono" textoBadge="SOBRE MIM" />`}
                         props={[
                             { nome: "textoBadge", tipo: "string", padrao: "'BEM VINDOS!'", desc: "Texto exibido no badge" },
-                            { nome: "variante", tipo: "'padrao' | 'branco'", padrao: "'padrao'", desc: "Tema visual da pílula (padrão roxo ou branco)" },
+                            { nome: "variante", tipo: "'padrao' | 'branco' | 'mono'", padrao: "'padrao'", desc: "Tema visual da pílula (padrão roxo, branco ou monocromático)" },
                             { nome: "uppercase", tipo: "boolean", padrao: "true", desc: "Se true, transforma o texto em caixa alta" },
                             { nome: "className", tipo: "string", padrao: "''", desc: "Classes CSS adicionais" },
                         ]}
@@ -721,6 +734,7 @@ import { FaWhatsapp } from "react-icons/fa";
                                 <Badge variante="branco" uppercase={false} textoBadge="Para quem quer ir além!" />
                             </div>
                             <Badge textoBadge="CASES DE SUCESSO" />
+                            <Badge variante="mono" textoBadge="SOBRE MIM" />
                         </div>
                     </ComponentDocCard>
 
@@ -728,7 +742,7 @@ import { FaWhatsapp } from "react-icons/fa";
                     <ComponentDocCard
                         nome="Marquee"
                         arquivo="src/componentes/ui/Marquee/Marquee.jsx"
-                        descricao="Faixa letreiro contínua com animação horizontal infinita em CSS puro (marquee.css). Já renderiza a própria faixa com o gradiente .grad-btn por dentro — use sem wrapper de cor. Sentido padrão (esquerda) e reverse (direita)."
+                        descricao="Faixa letreiro contínua com animação horizontal infinita em CSS puro (marquee.css). Já renderiza a própria faixa com o gradiente .grad-btn por dentro — use sem wrapper de cor. Sentido padrão (esquerda), reverse (direita) e className opcional para temas por site (ex.: as faixas monocromáticas do Ujhessie)."
                         copiado={copiado}
                         aoCopiar={copiarTexto}
                         codigoJSX={`import { Marquee } from "../componentes/ui/Marquee/Marquee.jsx";
@@ -749,6 +763,7 @@ import { FaWhatsapp } from "react-icons/fa";
                         props={[
                             { nome: "children", tipo: "ReactNode", padrao: "-", desc: "Itens a serem repetidos no carrossel (geralmente <li>)" },
                             { nome: "reverse", tipo: "boolean", padrao: "false", desc: "Inverte a direção da rolagem contínua" },
+                            { nome: "className", tipo: "string", padrao: "''", desc: "Classes extras aplicadas à faixa (ex.: tema monocromático por site)" },
                         ]}
                     >
                         <div className="rounded-xl overflow-hidden">
@@ -779,7 +794,7 @@ import { FaWhatsapp } from "react-icons/fa";
                     <ComponentDocCard
                         nome="Header"
                         arquivo="src/componentes/layout/Header.jsx"
-                        descricao="Cabeçalho responsivo universal com logotipo, menu em pílula de vidro (desktop), botão CTA para WhatsApp e gaveta de menu hambúrguer para mobile. A variante sobreposto remove o fundo e posiciona o header sobre o hero, com item ativo branco e CTA claro."
+                        descricao="Cabeçalho responsivo universal com logotipo, menu em pílula de vidro (desktop), botão CTA para WhatsApp e gaveta de menu hambúrguer para mobile. A variante sobreposto remove o fundo e posiciona o header sobre o hero; a variante solido usa o mesmo visual preto e branco, mas com fundo escuro sólido para páginas internas."
                         copiado={copiado}
                         aoCopiar={copiarTexto}
                         codigoJSX={`import { Header } from "../componentes/layout/Header.jsx";
@@ -801,7 +816,7 @@ import { FaWhatsapp } from "react-icons/fa";
                             { nome: "altLogo", tipo: "string", padrao: "'UJHESSIE'", desc: "Texto alternativo do logotipo (acessibilidade)" },
                             { nome: "links", tipo: "object { [rotulo]: url }", padrao: "{}", desc: "Mapa de rotas exibidas no menu" },
                             { nome: "configCTA", tipo: "object { textoCTA, urlCTA }", padrao: "{}", desc: "Configurações do botão de WhatsApp" },
-                            { nome: "variante", tipo: "'padrao' | 'sobreposto'", padrao: "'padrao'", desc: "Sobreposto deixa o header transparente e absoluto sobre o hero, com nav clara e item ativo branco" },
+                            { nome: "variante", tipo: "'padrao' | 'sobreposto' | 'solido'", padrao: "'padrao'", desc: "Sobreposto deixa o header transparente e absoluto sobre o hero; solido mantém o mesmo visual preto e branco com fundo escuro próprio. Ambos usam nav clara e item ativo branco" },
                         ]}
                     >
                         <div className="p-2 rounded-xl bg-preto-escuro border border-white/10 overflow-hidden">
@@ -1184,7 +1199,7 @@ import { Botao } from "../componentes/ui/Botao/Botao.jsx";
                     <ComponentDocCard
                         nome="CTAQuemSomos"
                         arquivo="src/componentes/Compartilhados.jsx"
-                        descricao="Bloco final de CTA usado em Home, Serviços, Quem Somos e Portfólio (e no portfólio do Ujhessie, com copy em 1ª pessoa): superfície .grad-cta com .sombra-cta, badge branco, título forte e botão de WhatsApp. Todas as props são opcionais e o padrão é o texto da Web iNexus. Prévia funcional abaixo."
+                        descricao="Bloco final de CTA usado em Home, Serviços, Quem Somos, Portfólio e página de projeto (no Ujhessie, com copy em 1ª pessoa na Home, no portfólio e na página de projeto): superfície .grad-cta com .sombra-cta (ou cartão escuro monocromático na variante mono), badge branco, título forte e botão de WhatsApp. Todas as props são opcionais e o padrão é o texto da Web iNexus. Prévia funcional abaixo."
                         copiado={copiado}
                         aoCopiar={copiarTexto}
                         codigoJSX={`import { CTAQuemSomos } from "../componentes/Compartilhados.jsx";
@@ -1194,12 +1209,16 @@ import { Botao } from "../componentes/ui/Botao/Botao.jsx";
 
 // Copy própria (ex.: site do Ujhessie)
 <CTAQuemSomos
+    id="contato"
+    variante="mono"
     badge="Bora conversar?"
     titulo="Tem um projeto em mente? Me chama."
     texto="Me conta o que você precisa em uma frase."
     textoBotao="FALAR COMIGO NO WHATSAPP"
 />`}
                         props={[
+                            { nome: "id", tipo: "string", padrao: "undefined", desc: "Âncora da seção (ex.: 'contato' para o link do menu rolar até aqui)" },
+                            { nome: "variante", tipo: "'padrao' | 'mono'", padrao: "'padrao'", desc: "mono deixa o cartão e o botão em preto e branco (usado pelo Ujhessie)" },
                             { nome: "badge", tipo: "string", padrao: "'Vamos construir juntos'", desc: "Texto da pílula no topo do bloco" },
                             { nome: "titulo", tipo: "string", padrao: "'Precisa de um projeto personalizado?'", desc: "Título do CTA" },
                             { nome: "texto", tipo: "string", padrao: "'Conte o que você tem em mente…'", desc: "Parágrafo de apoio abaixo do título" },

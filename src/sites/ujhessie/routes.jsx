@@ -4,6 +4,7 @@ import { HomePage } from "./pages/HomePage/HomePage";
 import { PortfolioPage } from "./pages/PortfolioPage";
 import { PaginaProjeto } from "../../componentes/layout/PaginaProjeto/PaginaProjeto";
 import { DesignSystemSite } from "../design_system/index";
+import { ctaQuemSomos } from "./ctaQuemSomos";
 
 export const rotasUjhessie = createBrowserRouter([
     {
@@ -20,7 +21,13 @@ export const rotasUjhessie = createBrowserRouter([
             },
             {
                 path: "/projetos/:id",
-                element: <PaginaProjeto basePath="/" />,
+                element: (
+                    <PaginaProjeto
+                        basePath="/"
+                        headerSobreposto
+                        ctaProps={ctaQuemSomos}
+                    />
+                ),
             },
             {
                 path: "/design-system",

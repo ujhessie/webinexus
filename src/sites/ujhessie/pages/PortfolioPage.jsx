@@ -1,5 +1,6 @@
 import { HeroInterno, CTAQuemSomos } from "../../../componentes/Compartilhados";
 import { GaleriaProjetos } from "../../../componentes/layout/GaleriaProjetos/GaleriaProjetos";
+import { ctaQuemSomos } from "../ctaQuemSomos";
 
 /* Meus trabalhos — mesma estrutura do portfólio da Web iNexus:
    hero + galeria com filtros + CTA final (em 1ª pessoa, tom do Ujhessie) */
@@ -19,12 +20,7 @@ export const PortfolioPage = () => {
                 </div>
             </section>
 
-            <CTAQuemSomos
-                badge='Bora conversar?'
-                titulo='Tem um projeto em mente? Me chama.'
-                texto='Me conta o que você precisa em uma frase. Eu respondo, a gente alinha o caminho e já começa — sem enrolação.'
-                textoBotao='FALAR COMIGO NO WHATSAPP'
-            />
+            <CTAQuemSomos {...ctaQuemSomos} />
         </>
     );
 };

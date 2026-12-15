@@ -1,3 +1,4 @@
+import "./style.css";
 import { Header } from "../../componentes/layout/Header";
 import { Footer } from "../../componentes/layout/Footer";
 import {

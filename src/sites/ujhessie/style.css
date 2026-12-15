@@ -1,0 +1,236 @@
+/* ============================================================
+   Estilos exclusivos do site Ujhessie
+   Escopados por [data-site="ujhessie"] para não vazar para os
+   outros sites. O estilo global continua em style.css (raiz).
+   ============================================================ */
+
+/* Hero — título recortado pelo retrato
+   (tudo abaixo só vale dentro do site Ujhessie) */
+[data-site="ujhessie"] .hero-titulo {
+    font-family: var(--font-titulo);
+    font-size: clamp(2rem, 10.26vw, 6rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #ffffff;
+}
+
+[data-site="ujhessie"] .hero-titulo-contorno {
+    color: transparent;
+    -webkit-text-stroke: clamp(0.75px, 0.021em, 2px) #ffffff; /* taste-skill-ignore: contorno do título sobre o retrato, efeito do Figma */
+}
+
+[data-site="ujhessie"] .hero-subtitulo {
+    font-family: var(--font-titulo);
+    font-size: clamp(1rem, 1.6667vw, 1.5rem);
+    font-weight: 500;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+}
+
+[data-site="ujhessie"] .hero-gradiente {
+    background-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.06) 69.2%,
+        #000000 100%
+    ); /* taste-skill-ignore: véu neutro inferior sobre a colagem, conforme Figma */
+}
+
+/* Entrada do hero: o título sobe da máscara, o retrato assenta e o conteúdo acompanha */
+@keyframes heroTituloSobe {
+    from {
+        transform: translateY(110%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroContornoSurge {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes heroConteudoAssenta {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroImagemAssenta {
+    from {
+        transform: scale(1.04);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes heroRetratoAssenta {
+    from {
+        transform: scale(1.05);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+[data-site="ujhessie"] .hero-titulo-mascara {
+    overflow: hidden;
+    padding-inline: 6px; /* respiro para o contorno do título não ser cortado */
+}
+
+[data-site="ujhessie"] .hero-titulo-assenta {
+    animation: heroTituloSobe 700ms cubic-bezier(0.22, 1, 0.36, 1) 80ms
+        backwards;
+}
+
+[data-site="ujhessie"] .hero-titulo-mascara-frente {
+    animation: heroContornoSurge 460ms cubic-bezier(0.22, 1, 0.36, 1) 420ms
+        backwards;
+}
+
+[data-site="ujhessie"] .hero-conteudo-assenta {
+    animation: heroConteudoAssenta 520ms cubic-bezier(0.22, 1, 0.36, 1)
+        var(--hero-atraso, 460ms) backwards;
+}
+
+[data-site="ujhessie"] .hero-fundo-assenta {
+    animation: heroImagemAssenta 1100ms cubic-bezier(0.22, 1, 0.36, 1)
+        backwards;
+    transform-origin: center;
+}
+
+[data-site="ujhessie"] .hero-retrato-assenta {
+    animation: heroRetratoAssenta 1100ms cubic-bezier(0.22, 1, 0.36, 1)
+        backwards;
+    transform-origin: 50% 100%;
+}
+
+/* ============================================================
+   Tema monocromático (preto e branco) — sem o roxo global
+   ============================================================ */
+
+/* Foco do teclado em branco em todo o site */
+[data-site="ujhessie"] a:focus-visible,
+[data-site="ujhessie"] button:focus-visible,
+[data-site="ujhessie"] input:focus-visible,
+[data-site="ujhessie"] select:focus-visible,
+[data-site="ujhessie"] textarea:focus-visible,
+[data-site="ujhessie"] summary:focus-visible {
+    outline-color: #ffffff;
+}
+
+/* Destaque dentro de títulos: degradê prata no lugar do roxo */
+[data-site="ujhessie"] h1 strong,
+[data-site="ujhessie"] h2 strong,
+[data-site="ujhessie"] h3 strong,
+[data-site="ujhessie"] h4 strong,
+[data-site="ujhessie"] h5 strong {
+    background-image: linear-gradient(to right, #ffffff, #9ca3af);
+}
+
+/* Faixas de texto corrido: clara com texto preto e escura com texto branco */
+[data-site="ujhessie"] .marquee-ujhessie-clara,
+[data-site="ujhessie"] .marquee-ujhessie-clara:hover {
+    background-image: none;
+    background-color: #ffffff;
+}
+[data-site="ujhessie"] .marquee-ujhessie-clara .marquee__track {
+    color: #000000;
+}
+[data-site="ujhessie"]
+    .marquee-ujhessie-clara
+    .marquee__track
+    li:not(:last-child)::after {
+    background: rgba(0, 0, 0, 0.45);
+}
+[data-site="ujhessie"] .marquee-ujhessie-escura,
+[data-site="ujhessie"] .marquee-ujhessie-escura:hover {
+    background-image: none;
+    background-color: #0b0a11;
+    border-block: 1px solid rgba(255, 255, 255, 0.14);
+}
+[data-site="ujhessie"] .marquee-ujhessie-escura .marquee__track {
+    color: #ffffff;
+}
+[data-site="ujhessie"]
+    .marquee-ujhessie-escura
+    .marquee__track
+    li:not(:last-child)::after {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+/* Filtros da galeria: ícone neutro e pílula ativa preta */
+[data-site="ujhessie"] .galeria-filtros span svg {
+    color: rgba(0, 0, 0, 0.6);
+}
+[data-site="ujhessie"] .galeria-filtros button.grad-btn,
+[data-site="ujhessie"] .galeria-filtros button.grad-btn:hover {
+    background-image: none;
+    color: #ffffff;
+    box-shadow: none;
+}
+[data-site="ujhessie"] .galeria-filtros button.grad-btn {
+    background-color: #000000;
+}
+[data-site="ujhessie"] .galeria-filtros button.grad-btn:hover {
+    background-color: #1a1a1a;
+}
+
+/* Cards de projeto: capas coloridas (originais), seta branca e sombra neutra no hover */
+[data-site="ujhessie"] .group:hover .card-projeto {
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.8);
+}
+[data-site="ujhessie"] .group:hover .card-seta {
+    color: #ffffff;
+}
+[data-site="ujhessie"] .selo-ao-vivo {
+    border-color: rgba(255, 255, 255, 0.18);
+}
+[data-site="ujhessie"] .selo-ao-vivo:hover {
+    border-color: rgba(255, 255, 255, 0.55);
+    color: #ffffff;
+}
+[data-site="ujhessie"] .selo-ao-vivo span > span {
+    background-color: #ffffff;
+}
+
+/* Cartão do CTA "Bora conversar?" na versão preto e branco */
+[data-site="ujhessie"] .cta-mono {
+    background-image:
+        radial-gradient(
+            120% 120% at 0% 0%,
+            rgba(255, 255, 255, 0.16) 0%,
+            rgba(255, 255, 255, 0.04) 38%,
+            transparent 68%
+        ),
+        linear-gradient(to bottom right, #15141c, #08070c);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-site="ujhessie"] .hero-titulo-assenta,
+    [data-site="ujhessie"] .hero-titulo-mascara-frente,
+    [data-site="ujhessie"] .hero-conteudo-assenta,
+    [data-site="ujhessie"] .hero-fundo-assenta,
+    [data-site="ujhessie"] .hero-retrato-assenta {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

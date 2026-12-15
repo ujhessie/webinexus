@@ -9,6 +9,7 @@ export const Badge = ({
     const variantes = {
         padrao: "border-roxo-principal/50 bg-roxo-principal/15 text-[#d28bff]",
         branco: "border-white/30 bg-white/10 text-white",
+        mono: "border-white/25 bg-white/5 text-white/85",
     };
 
     const estiloVariante = variantes[variante] ?? variantes.padrao;

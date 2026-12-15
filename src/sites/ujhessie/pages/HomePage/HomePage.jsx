@@ -3,6 +3,8 @@ import { Botao } from "../../../../componentes/ui/Botao/Botao";
 import { Badge } from "../../../../componentes/ui/Badge/Badge";
 import { Marquee } from "../../../../componentes/ui/Marquee/Marquee";
 import { GaleriaProjetos } from "../../../../componentes/layout/GaleriaProjetos/GaleriaProjetos";
+import { CTAQuemSomos } from "../../../../componentes/Compartilhados";
+import { ctaQuemSomos } from "../../ctaQuemSomos";
 
 export const HomePage = () => {
     return (
@@ -12,6 +14,8 @@ export const HomePage = () => {
             <SobreMimSection />
             <MarqueeSection reverse />
             <PortfolioSection />
+            {/* CTA final global com o texto do Ujhessie; id="contato" é o destino do link "Contatos" do menu */}
+            <CTAQuemSomos id='contato' {...ctaQuemSomos} />
         </>
     );
 };
@@ -21,7 +25,7 @@ const HeroSection = () => {
     return (
         <section
             id='inicio'
-            className='relative isolate flex h-svh min-h-160 w-full overflow-hidden bg-preto-escuro'
+            className='relative isolate flex h-svh min-h-160 w-full overflow-hidden bg-[#06010d]'
         >
             {/* Fundo full-bleed: colagem de projetos */}
             <img
@@ -96,7 +100,12 @@ const HeroSection = () => {
 // MarqueeSection
 const MarqueeSection = ({ reverse = false }) => {
     return (
-        <Marquee reverse={reverse}>
+        <Marquee
+            reverse={reverse}
+            className={
+                reverse ? "marquee-ujhessie-escura" : "marquee-ujhessie-clara"
+            }
+        >
             <li>Desenvolvimento de sistemas</li>
             <li>Gestão de projetos</li>
             <li>Automações</li>
@@ -115,7 +124,7 @@ const SobreMimSection = () => {
     return (
         <section id='sobre-mim' className=' w-full  py-30'>
             <div className='mx-auto content-section flex-col flex  lg:grid grid-cols-2   items-center justify-between gap-8 lg:flex-row lg:gap-12'>
-                <div className='div-img relative overflow-hidden rounded-2xl border border-[#b24eff] bg-[#100813] p-1 h-full reveal'>
+                <div className='div-img relative overflow-hidden rounded-2xl border border-white/15 bg-white/[0.03] p-1 h-full reveal'>
                     <img
                         src='/jesse.png'
                         alt='Jesse Rodrigues'
@@ -125,7 +134,7 @@ const SobreMimSection = () => {
 
                 <div className='w-full '>
                     <div className='reveal'>
-                        <Badge textoBadge='Sobre mim' />
+                        <Badge textoBadge='Sobre mim' variante='mono' />
                     </div>
 
                     <h2 className='reveal' style={{ "--reveal-i": 1 }}>
@@ -168,7 +177,7 @@ const SobreMimSection = () => {
                         className='mt-8 flex flex-wrap items-center gap-4 sm:gap-5 reveal'
                         style={{ "--reveal-i": 3 }}
                     >
-                        <Botao>Meus trabalhos</Botao>
+                        <Botao tipoBotao='mono'>Meus trabalhos</Botao>
                         <Botao tipoBotao='secundario'>Mais sobre mim</Botao>
                     </div>
                 </div>
@@ -185,7 +194,11 @@ const PortfolioSection = () => {
             className='content-section py-20 lg:py-28 text-center'
         >
             <div className='max-w-2xl mx-auto reveal'>
-                <Badge textoBadge='Portfólio' className='justify-center' />
+                <Badge
+                    textoBadge='Portfólio'
+                    variante='mono'
+                    className='justify-center'
+                />
                 <h2 className='mb-4'>Alguns dos trabalhos</h2>
                 <p className='text-gray-400 mb-8'>
                     Uma amostra do que já construí. Cada projeto, um negócio
@@ -198,6 +211,7 @@ const PortfolioSection = () => {
             <div className='mt-10 flex justify-center reveal'>
                 <Botao
                     href='/portfolio'
+                    tipoBotao='mono'
                     iconCTA={<ArrowRight className='w-4 h-4' />}
                 >
                     VER TODOS OS TRABALHOS
