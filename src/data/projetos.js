@@ -1,5 +1,34 @@
 export const projetos = [
     {
+        "id": "icardapio",
+        "titulo": "iCardapio - Sistema de Delivery",
+        "breveDescricao": "",
+        "descricao": "",
+        "categorias": [
+            "sistemas",
+            "automacoes",
+            "apis",
+            "sites"
+        ],
+        "tags": [
+            "React Js"
+        ],
+        "destaque": true,
+        "status": "visivel",
+        "imagens": {
+            "capa": "/imagens_projetos/icardapio/Untitled-1.png",
+            "banner": "/imagens_projetos/icardapio/Untitled-1.png",
+            "galeria": []
+        },
+        "links": [
+            {
+                "texto": "Visitar projeto",
+                "url": "https://icardapio.vercel.app/",
+                "principal": true
+            }
+        ]
+    },
+    {
         "id": "sistema-de-delivery-gi-delivery",
         "titulo": "Sistema de Delivery - Gi Delivery",
         "breveDescricao": "",
