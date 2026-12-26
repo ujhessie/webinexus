@@ -1,5 +1,7 @@
 import { Badge } from "../../../../componentes/ui/Badge/Badge";
 import { Botao } from "../../../../componentes/ui/Botao/Botao";
+import { CarrosselCurvo } from "./CarrosselCurvo";
+import { slidesCarrosselHero } from "./carrosselSlides";
 
 export const HeroSection = () => {
     return (
@@ -46,15 +48,8 @@ export const HeroSection = () => {
                 </div>
             </div>
 
-            {/* Galeria curva de robôs futuristas */}
-            <div className='relative z-[5] -mt-6 sm:-mt-16 lg:-mt-[115px] flex justify-center pointer-events-none select-none hero-galeria-entrada'>
-                <img
-                    src='/galeria-robos-hero.png'
-                    alt='Galeria curva de robôs futuristas'
-                    width={2172}
-                    height={724}
-                    className='w-[175vw] sm:w-[155vw] lg:w-[2310px] max-w-none h-auto shrink-0'
-                />
+            <div className='relative z-[5] mt-0 sm:mt-4 lg:mt-8 flex justify-center'>
+                <CarrosselCurvo slides={slidesCarrosselHero} />
             </div>
         </section>
     );

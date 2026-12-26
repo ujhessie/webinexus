@@ -1,25 +1,8 @@
-/* ============================================================
-   Estilos exclusivos do site Web iNexus
-   Escopados por [data-site="webinexus"] para não vazar para os
-   outros sites. O estilo global continua em style.css (raiz).
-   ============================================================ */
-
-/* Entrada imediata da Hero (acima da dobra, sem esperar IntersectionObserver) */
+/* Entrada imediata do texto da Hero */
 @keyframes heroEntrada {
     from {
         opacity: 0;
         transform: translateY(22px) scale(0.985);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-@keyframes heroGaleriaEntrada {
-    from {
-        opacity: 0;
-        transform: translateY(36px) scale(0.97);
     }
     to {
         opacity: 1;
@@ -32,16 +15,65 @@
     animation-delay: calc(var(--reveal-i, 0) * 90ms);
 }
 
-[data-site="webinexus"] .hero-galeria-entrada {
-    animation: heroGaleriaEntrada 900ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
-}
-
 @media (prefers-reduced-motion: reduce) {
-    [data-site="webinexus"] .hero-entrada,
-    [data-site="webinexus"] .hero-galeria-entrada {
+    [data-site="webinexus"] .hero-entrada {
         animation: none !important;
         transition: none !important;
         opacity: 1 !important;
         transform: none !important;
     }
+}
+/* Carrossel 3D da hero da Web iNexus.
+   O palco ocupa 100vw e o wrapper flex (justify-center) cuida da centralização.
+   A geometria (largura dos cards, perspectiva e altura) vem do JS a cada resize. */
+[data-site="webinexus"] .carrossel-curvo-stage {
+    --carrossel-card-width: 160px;
+    --carrossel-perspective: 1000px;
+    --carrossel-stage-height: 360px;
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    width: 100vw;
+    height: var(--carrossel-stage-height);
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    perspective: var(--carrossel-perspective);
+    perspective-origin: 50% 50%;
+    cursor: grab;
+    user-select: none;
+    touch-action: pan-y;
+}
+
+[data-site="webinexus"] .carrossel-curvo-stage:active {
+    cursor: grabbing;
+}
+
+[data-site="webinexus"] .carrossel-curvo-world {
+    position: relative;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+}
+
+[data-site="webinexus"] .carrossel-curvo-card {
+    position: absolute;
+    top: calc(var(--carrossel-card-width) * -0.625);
+    left: calc(var(--carrossel-card-width) * -0.5);
+    width: var(--carrossel-card-width);
+    height: calc(var(--carrossel-card-width) * 1.25);
+    overflow: hidden;
+    border-radius: 6px;
+    background: #0d0d12;
+    box-shadow: 0 14px 28px rgb(0 0 0 / 22%), inset 0 1px 0 rgb(255 255 255 / 46%), inset 0 -1px 0 rgb(255 255 255 / 21%);
+    backface-visibility: hidden;
+    will-change: transform;
+}
+
+[data-site="webinexus"] .carrossel-curvo-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
 }
