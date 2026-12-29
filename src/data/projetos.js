@@ -1,24 +1,30 @@
 export const projetos = [
     {
         "id": "icardapio",
-        "titulo": "iCardapio - Sistema de Delivery",
-        "breveDescricao": "",
-        "descricao": "",
+        "titulo": "iCardápio - Cardápio digital, delivery e retirada",
+        "breveDescricao": "Cardápio digital, delivery e retirada: o cliente pede pelo navegador, sem instalar aplicativo, e o pedido cai no painel da loja.",
+        "descricao": "O iCardápio é uma plataforma de cardápio digital para lojas que trabalham com delivery e retirada. O cliente escolhe pelo navegador do celular, sem instalar aplicativo, e o pedido cai no painel da loja, que acompanha cada etapa até a entrega.\n\nSem comissão por pedido, funciona em qualquer celular e o cadastro passa por uma revisão antes de a loja ficar no ar. O acesso da loja ao painel é feito com e-mail e senha.",
         "categorias": [
             "sistemas",
-            "automacoes",
-            "apis",
             "sites"
         ],
         "tags": [
-            "React Js"
+            "React Js",
+            "Vercel"
         ],
         "destaque": true,
         "status": "visivel",
         "imagens": {
             "capa": "/imagens_projetos/icardapio/Untitled-1.png",
-            "banner": "/imagens_projetos/icardapio/Untitled-1.png",
-            "galeria": []
+            "banner": "/imagens_projetos/icardapio/banner.webp",
+            "galeria": [
+                "/imagens_projetos/icardapio/menu-digital.webp",
+                "/imagens_projetos/icardapio/produto.webp",
+                "/imagens_projetos/icardapio/menu-mobile.webp",
+                "/imagens_projetos/icardapio/pedidos.webp",
+                "/imagens_projetos/icardapio/cardapio-admin.webp",
+                "/imagens_projetos/icardapio/configuracoes-loja.webp"
+            ]
         },
         "links": [
             {
@@ -63,27 +69,30 @@ export const projetos = [
     {
         "id": "loja-virtual-multitech",
         "titulo": "Loja Virtual Multitech - Eletrônicos",
-        "breveDescricao": "Loja virtual com design totalmente personalizado e responsívo.",
-        "descricao": "Loja virtual desenvolvida com design exclusivo e totalmente responsivo, adaptando-se a diferentes dispositivos. A plataforma permite que os clientes explorem os produtos e realizem pedidos diretamente pelo WhatsApp, tornando o processo de compra mais simples e acessível.\n\nO projeto conta com um painel administrativo para gerenciar produtos e informações da loja, além de formulários para captação de leads e um sistema de cadastro de clientes. A solução integra uma interface personalizada a funcionalidades de gerenciamento, oferecendo praticidade tanto para os clientes quanto para a administração do negócio.",
+        "breveDescricao": "Loja virtual de eletrônicos e hardware gamer com ofertas, catálogo por categorias e pedido pelo WhatsApp.",
+        "descricao": "Loja virtual de eletrônicos e hardware gamer com estética neon: ofertas do dia com contagem regressiva, categorias de produtos, catálogo com filtros e uma seção para montar o PC com um especialista.\n\nA página foi construída em HTML, CSS e JavaScript puros, sem framework: tem carrinho lateral, busca e fechamento do pedido pelo WhatsApp. O layout é responsivo e acompanha o cliente do celular ao monitor grande.",
         "categorias": [
             "sites",
             "uiux",
-            "identidade",
-            "sistemas"
+            "identidade"
         ],
         "tags": [
-            "React JS",
-            "Node JS",
-            "Mongo DB",
+            "HTML",
+            "CSS",
+            "JavaScript",
             "Figma"
         ],
         "destaque": false,
         "status": "visivel",
         "imagens": {
-            "capa": "/imagens_projetos/loja-virtual-multitech/Frame_1.jpg",
-            "banner": "",
+            "capa": "/imagens_projetos/loja-virtual-multitech/capa.webp",
+            "banner": "/imagens_projetos/loja-virtual-multitech/banner.webp",
             "galeria": [
-                "/imagens_projetos/loja-virtual-multitech/screencapture-file-D-Projetos-Dev-landingpage-multtech-index-html-2026-10-08-09_52_18_2.jpg"
+                "/imagens_projetos/loja-virtual-multitech/produtos.webp",
+                "/imagens_projetos/loja-virtual-multitech/ofertas-categorias.webp",
+                "/imagens_projetos/loja-virtual-multitech/monte-pc.webp",
+                "/imagens_projetos/loja-virtual-multitech/avaliacoes-clube.webp",
+                "/imagens_projetos/loja-virtual-multitech/mobile.webp"
             ]
         },
         "links": []
@@ -141,23 +150,38 @@ export const projetos = [
     {
         "id": "acp-alarmes-site-para-empresa-de-equipamentos-de-seguranca",
         "titulo": "ACP Alarmes - Site para empresa de equipamentos de segurança",
-        "breveDescricao": "",
-        "descricao": "",
+        "breveDescricao": "Site institucional para empresa de alarmes e monitoramento: serviços, equipamentos, planos e atendimento 24h.",
+        "descricao": "Site institucional da ACP Alarmes, empresa de segurança eletrônica de Batatais (SP). A página reúne a história da empresa e a certificação Hikvision HCSA em SaaS, os serviços (monitoramento de vídeo, alarmes de intrusão, cerca elétrica, controle de acesso e controle via app), os equipamentos disponíveis e os planos residencial, empresarial e personalizado.\n\nO visitante pode falar direto com a equipe pelo WhatsApp ou pelo formulário de contato, além de consultar telefone, e-mail e endereço no rodapé. O site foi feito em WordPress com Elementor, com identidade visual em preto e amarelo e layout responsivo.",
         "categorias": [
-            "sites"
+            "sites",
+            "uiux"
         ],
         "tags": [
             "Wordpress",
+            "Elementor",
             "Figma"
         ],
         "destaque": false,
         "status": "visivel",
         "imagens": {
-            "capa": "/imagens_projetos/acp-alarmes-site-para-empresa-de-equipamentos-de-seguranca/capa.jpg",
-            "banner": "",
-            "galeria": []
+            "capa": "/imagens_projetos/acp-alarmes-site-para-empresa-de-equipamentos-de-seguranca/capa.webp",
+            "banner": "/imagens_projetos/acp-alarmes-site-para-empresa-de-equipamentos-de-seguranca/banner.webp",
+            "galeria": [
+                "/imagens_projetos/acp-alarmes-site-para-empresa-de-equipamentos-de-seguranca/sobre.webp",
+                "/imagens_projetos/acp-alarmes-site-para-empresa-de-equipamentos-de-seguranca/servicos.webp",
+                "/imagens_projetos/acp-alarmes-site-para-empresa-de-equipamentos-de-seguranca/equipamentos.webp",
+                "/imagens_projetos/acp-alarmes-site-para-empresa-de-equipamentos-de-seguranca/planos.webp",
+                "/imagens_projetos/acp-alarmes-site-para-empresa-de-equipamentos-de-seguranca/servicos-e-planos.webp",
+                "/imagens_projetos/acp-alarmes-site-para-empresa-de-equipamentos-de-seguranca/mobile.webp"
+            ]
         },
-        "links": []
+        "links": [
+            {
+                "texto": "Visitar projeto",
+                "url": "https://acpalarme.com.br/",
+                "principal": true
+            }
+        ]
     },
     {
         "id": "loja-maquinas-agricolas-em-desenvolvimento",
@@ -199,7 +223,7 @@ export const projetos = [
         "id": "realize-imobiliaria",
         "titulo": "Realize Imobiliária - Site institucional",
         "breveDescricao": "Site para imobiliária de São Luís com busca de imóveis, filtros e contato direto pelo WhatsApp.",
-        "descricao": "Site institucional desenvolvido para a Realize Imobiliária, de São Luís. O projeto reúne o catálogo de imóveis para compra e aluguel, com busca por cidade, bairro, tipo e número de quartos, páginas individuais para cada imóvel e contato direto pelo WhatsApp.\n\nO visual foi construído para traduzir a identidade local da marca: tipografia editorial, paleta em areia, marrom e dourado, fotos de São Luís e uma navegação simples tanto no desktop quanto no celular.",
+        "descricao": "Site institucional desenvolvido para a Realize Imobiliária, de São Luís. O projeto reúne o catálogo de imóveis para compra e aluguel, com busca por cidade, bairro, tipo e número de quartos, filtros, ordenação, páginas individuais para cada imóvel e contato direto pelo WhatsApp. Há também uma seção sobre os bairros de São Luís, os diferenciais do atendimento e as outras capitais do Nordeste atendidas.\n\nO visual foi construído para traduzir a identidade local da marca: tipografia editorial, paleta em areia, marrom e dourado, fotos de São Luís e uma navegação simples tanto no desktop quanto no celular.",
         "categorias": [
             "sites",
             "uiux"
@@ -213,19 +237,19 @@ export const projetos = [
         "destaque": true,
         "status": "visivel",
         "imagens": {
-            "capa": "/imagens_projetos/realize-imobiliaria/capa.jpg",
+            "capa": "/imagens_projetos/realize-imobiliaria/capa.webp",
             "banner": "/imagens_projetos/realize-imobiliaria/banner.webp",
             "galeria": [
-                "/imagens_projetos/realize-imobiliaria/capa.jpg",
                 "/imagens_projetos/realize-imobiliaria/destaques.webp",
                 "/imagens_projetos/realize-imobiliaria/imoveis.webp",
                 "/imagens_projetos/realize-imobiliaria/imovel.webp",
-                "/imagens_projetos/realize-imobiliaria/contato.webp"
+                "/imagens_projetos/realize-imobiliaria/contato.webp",
+                "/imagens_projetos/realize-imobiliaria/mobile.webp"
             ]
         },
         "links": [
             {
-                "texto": "Visite o projeto",
+                "texto": "Visitar projeto",
                 "url": "https://imobiliariarealize.vercel.app/",
                 "principal": true
             }
@@ -233,9 +257,9 @@ export const projetos = [
     },
     {
         "id": "identidade-visual-loja-de-roupas-masculinas",
-        "titulo": "Identidade visual - Loja de roupas masculinas",
-        "breveDescricao": "",
-        "descricao": "",
+        "titulo": "Pivete Mimado - Identidade visual para loja de roupas masculinas",
+        "breveDescricao": "Identidade visual para loja de roupas masculinas: logotipo, tipografia, paleta e aplicações em camisetas, bonés, etiquetas e fachada.",
+        "descricao": "Projeto de identidade visual para a Pivete Mimado, loja de roupas masculinas. O logotipo une um personagem mascarado — boné, óculos e bigode — a um lettering em bloco, com versões principal, monocromáticas e um selo circular para estampas e bordados. A paleta trabalha preto, branco, cinza, laranja e vermelho sobre fundos com textura de papel.\n\nA tipografia combina a Hockeynight Serif nos títulos com a Montserrat nos textos de apoio. As aplicações incluem camisetas, boné, etiquetas e tags de roupa, cartões de visita e fachada iluminada, além do slogan \"Seu estilo está aqui\" e do selo \"The Boys' Style\".",
         "categorias": [
             "identidade"
         ],
@@ -246,13 +270,15 @@ export const projetos = [
         "destaque": false,
         "status": "visivel",
         "imagens": {
-            "capa": "/imagens_projetos/identidade-visual-loja-de-roupas-masculinas/capa.jpg",
-            "banner": "",
+            "capa": "/imagens_projetos/identidade-visual-loja-de-roupas-masculinas/capa.webp",
+            "banner": "/imagens_projetos/identidade-visual-loja-de-roupas-masculinas/banner.webp",
             "galeria": [
-                "/imagens_projetos/identidade-visual-loja-de-roupas-masculinas/imagem-01.jpg",
-                "/imagens_projetos/identidade-visual-loja-de-roupas-masculinas/imagem-02.jpg",
-                "/imagens_projetos/identidade-visual-loja-de-roupas-masculinas/imagem-03.jpg",
-                "/imagens_projetos/identidade-visual-loja-de-roupas-masculinas/imagem-04.jpg"
+                "/imagens_projetos/identidade-visual-loja-de-roupas-masculinas/logotipo.webp",
+                "/imagens_projetos/identidade-visual-loja-de-roupas-masculinas/logo-monocromatico.webp",
+                "/imagens_projetos/identidade-visual-loja-de-roupas-masculinas/tipografia.webp",
+                "/imagens_projetos/identidade-visual-loja-de-roupas-masculinas/aplicacoes.webp",
+                "/imagens_projetos/identidade-visual-loja-de-roupas-masculinas/cartoes.webp",
+                "/imagens_projetos/identidade-visual-loja-de-roupas-masculinas/etiquetas.webp"
             ]
         },
         "links": []
@@ -284,9 +310,9 @@ export const projetos = [
     },
     {
         "id": "social-media-lava-jato-em-desenvolvimento",
-        "titulo": "Social Media - Lava jato - Em desenvolvimento",
-        "breveDescricao": "",
-        "descricao": "",
+        "titulo": "JR Lava-Jato - Social media automotivo",
+        "breveDescricao": "Social media para lava-jato: posts de polimento, enceramento, lavagem, horários e avisos no feed do Instagram.",
+        "descricao": "Projeto de social media para a JR Lava-Jato, lava-jato automotivo. Os posts seguem a identidade da marca — azul vivo, branco e preto, com o logotipo da silhueta de carro e o slogan \"Limpeza que impressiona\" — e trazem o carro branco como protagonista em peças 4:5 para o feed do Instagram.\n\nO conjunto cobre os serviços e a rotina da loja: polimento (\"Dê adeus para os arranhados do seu carro\"), enceramento e seus benefícios, lavagem com qualidade e agilidade, horário de funcionamento (segunda a sábado, das 8h às 18h) e um aviso de fechamento temporário. As peças repetem o bloco de endereço e telefone e o convite para orçamento.",
         "categorias": [
             "social"
         ],
@@ -296,15 +322,15 @@ export const projetos = [
         "destaque": false,
         "status": "visivel",
         "imagens": {
-            "capa": "/imagens_projetos/social-media-lava-jato-em-desenvolvimento/capa.jpg",
-            "banner": "",
+            "capa": "/imagens_projetos/social-media-lava-jato-em-desenvolvimento/capa.webp",
+            "banner": "/imagens_projetos/social-media-lava-jato-em-desenvolvimento/banner.webp",
             "galeria": [
-                "/imagens_projetos/social-media-lava-jato-em-desenvolvimento/imagem-01.jpg",
-                "/imagens_projetos/social-media-lava-jato-em-desenvolvimento/imagem-02.jpg",
-                "/imagens_projetos/social-media-lava-jato-em-desenvolvimento/imagem-03.jpg",
-                "/imagens_projetos/social-media-lava-jato-em-desenvolvimento/imagem-04.jpg",
-                "/imagens_projetos/social-media-lava-jato-em-desenvolvimento/imagem-05.jpg",
-                "/imagens_projetos/social-media-lava-jato-em-desenvolvimento/imagem-06.jpg"
+                "/imagens_projetos/social-media-lava-jato-em-desenvolvimento/carro-sempre-novo.webp",
+                "/imagens_projetos/social-media-lava-jato-em-desenvolvimento/polimento.webp",
+                "/imagens_projetos/social-media-lava-jato-em-desenvolvimento/enceramento.webp",
+                "/imagens_projetos/social-media-lava-jato-em-desenvolvimento/lavagem.webp",
+                "/imagens_projetos/social-media-lava-jato-em-desenvolvimento/horarios.webp",
+                "/imagens_projetos/social-media-lava-jato-em-desenvolvimento/aviso.webp"
             ]
         },
         "links": []
@@ -345,7 +371,7 @@ export const projetos = [
             "React JS"
         ],
         "destaque": false,
-        "status": "visivel",
+        "status": "lixeira",
         "imagens": {
             "capa": "/imagens_projetos/sistema-de-loja-multitenance-em-desenvolvimento/capa.png",
             "banner": "",
@@ -473,7 +499,7 @@ export const projetos = [
             "Photoshop"
         ],
         "destaque": false,
-        "status": "visivel",
+        "status": "lixeira",
         "imagens": {
             "capa": "/imagens_projetos/social-media-camisas-de-times/capa.jpg",
             "banner": "",
