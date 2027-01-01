@@ -65,8 +65,9 @@ Definidas no arquivo [`style.css`](file:///d:/Projetos%20Dev/web-inexus-2.0/styl
 ### 2. Componentes de Layout (`src/componentes/layout/`)
 - [`Header.jsx`](file:///d:/Projetos%20Dev/web-inexus-2.0/src/componentes/layout/Header.jsx):
   - Props: `logo`, `links`, `configCTA`
-- [`CardProjeto.jsx`](file:///d:/Projetos%20Dev/web-inexus-2.0/src/componentes/layout/CardProjeto/CardProjeto.jsx):
+- [`CardProjeto.jsx`](file:///d:/Projetos%20Dev/web-inexus-2.0/src/componentes/layout/CardProjeto/CardProjeto.jsx) + `CardProjeto.css`:
   - Props: `id`, `basePath`
+  - Movimento com GSAP/ScrollTrigger usando os tokens de `src/motion/gsap.js`
 - [`GaleriaProjetos.jsx`](file:///d:/Projetos%20Dev/web-inexus-2.0/src/componentes/layout/GaleriaProjetos/GaleriaProjetos.jsx):
   - Props: `limite`
 - [`PaginaProjeto.jsx`](file:///d:/Projetos%20Dev/web-inexus-2.0/src/componentes/layout/PaginaProjeto/PaginaProjeto.jsx):

@@ -1,7 +1,6 @@
 import { Badge } from "../../../../componentes/ui/Badge/Badge";
 import { GaleriaProjetos } from "../../../../componentes/layout/GaleriaProjetos/GaleriaProjetos";
 import { CTAQuemSomos } from "../../../../componentes/Compartilhados";
-import { SlidersHorizontal } from "lucide-react";
 
 export const PortfolioPage = () => {
     return (
@@ -45,14 +44,6 @@ const HeroTrabalhos = () => {
                         área e abra qualquer card para ver o contexto completo
                         de cada projeto.
                     </p>
-
-                    <span
-                        className='reveal inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/5 border border-white/10 font-corpo text-xs text-gray-400'
-                        style={{ "--reveal-i": 3 }}
-                    >
-                        <SlidersHorizontal className='w-4 h-4 text-roxo-claro shrink-0' />
-                        Filtre por Sites &amp; Sistemas, Automações ou Design
-                    </span>
                 </div>
             </div>
         </section>

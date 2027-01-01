@@ -45,14 +45,8 @@ export const GaleriaProjetos = ({ limite }) => {
                 key={filtroAtivo}
                 className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5'
             >
-                {projetosExibidos.map((projeto, index) => (
-                    <div
-                        key={projeto.id}
-                        className='card-entrada'
-                        style={{ animationDelay: `${index * 70}ms` }}
-                    >
-                        <CardProjeto id={projeto.id} />
-                    </div>
+                {projetosExibidos.map((projeto) => (
+                    <CardProjeto key={projeto.id} id={projeto.id} />
                 ))}
             </div>
 

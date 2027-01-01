@@ -120,18 +120,6 @@ h2 {
     box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.45); /* taste-skill-ignore: profundidade da pilha de cartões "por que escolher" */
 }
 
-/* Card de projeto: elevação só no hover (interação) */
-.card-projeto {
-    transition:
-        transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
-        border-color 300ms ease,
-        box-shadow 300ms ease;
-}
-
-.group:hover .card-projeto {
-    box-shadow: 0 12px 30px -8px rgba(183, 47, 254, 0.35); /* taste-skill-ignore: brilho roxo no hover do card de projeto */
-}
-
 body {
     @apply bg-preto-escuro text-white font-corpo antialiased;
 }
@@ -148,17 +136,6 @@ article[id] {
 /* ============================================================
    Animações do sistema (originais)
    ============================================================ */
-@keyframes entradaCard {
-    from {
-        opacity: 0;
-        transform: translateY(16px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -177,10 +154,6 @@ article[id] {
         opacity: 1;
         transform: translateY(0);
     }
-}
-
-.card-entrada {
-    animation: entradaCard 350ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-fade-in {
@@ -268,7 +241,6 @@ summary:focus-visible {
     html {
         scroll-behavior: auto;
     }
-    .card-entrada,
     .animate-fade-in,
     .animate-fade-in-up,
     .reveal,

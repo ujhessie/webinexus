@@ -189,25 +189,6 @@
     background-color: #1a1a1a;
 }
 
-/* Cards de projeto: capas coloridas (originais), seta branca e sombra neutra no hover */
-[data-site="ujhessie"] .group:hover .card-projeto {
-    border-color: rgba(255, 255, 255, 0.2);
-    box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.8);
-}
-[data-site="ujhessie"] .group:hover .card-seta {
-    color: #ffffff;
-}
-[data-site="ujhessie"] .selo-ao-vivo {
-    border-color: rgba(255, 255, 255, 0.18);
-}
-[data-site="ujhessie"] .selo-ao-vivo:hover {
-    border-color: rgba(255, 255, 255, 0.55);
-    color: #ffffff;
-}
-[data-site="ujhessie"] .selo-ao-vivo span > span {
-    background-color: #ffffff;
-}
-
 /* Cartão do CTA "Bora conversar?" na versão preto e branco */
 [data-site="ujhessie"] .cta-mono {
     background-image:

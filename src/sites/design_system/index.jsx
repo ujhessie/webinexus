@@ -871,7 +871,7 @@ import { FaWhatsapp } from "react-icons/fa";
                     <ComponentDocCard
                         nome="CardProjeto"
                         arquivo="src/componentes/layout/CardProjeto/CardProjeto.jsx"
-                        descricao="Card vertical: capa 4/3 em cima (sem texto sobre a imagem) e bloco de texto embaixo em fundo sólido com título, descrição curta (oculta quando vazia) e tags em pílulas. Fallback .img-fallback quando a imagem falha, zoom da capa e elevação roxa (.card-projeto) somente no hover. Quando o projeto tem um link principal de deploy, exibe o selo “Ver ao vivo” com ponto verde sobre a capa — o selo abre o site em nova aba e o restante do card continua levando para a página interna. Os dados vêm do ProjetosContext pelo id."
+                        descricao="Card de projeto em Tilt 3D (CardProjeto.css): capa 4/3 no topo, linha de categorias (labels vêm do ProjetosContext), título, descrição curta (oculta quando vazia) e tags em texto separadas por pontos. Fallback .img-fallback quando a imagem falta. Movimento com GSAP e ScrollTrigger (tokens em src/motion/gsap.js): entrada em máscara na capa + cascata do texto ao rolar; com mouse, o card inclina até ±5°, a capa faz parallax, a luz segue o cursor, a borda acende e a cápsula da seta preenche trocando o ícone. Sem hover ou com prefers-reduced-motion o card fica estático e legível; foco de teclado visível. Quando o projeto tem um link principal de deploy, exibe o selo “Ver ao vivo” com pulso — o selo abre o site em nova aba e o restante do card continua levando para a página interna. Os dados vêm do ProjetosContext pelo id."
                         copiado={copiado}
                         aoCopiar={copiarTexto}
                         codigoJSX={`import { CardProjeto } from "../componentes/layout/CardProjeto/CardProjeto.jsx";
@@ -892,7 +892,7 @@ import { FaWhatsapp } from "react-icons/fa";
                     <ComponentDocCard
                         nome="GaleriaProjetos"
                         arquivo="src/componentes/layout/GaleriaProjetos/GaleriaProjetos.jsx"
-                        descricao="Grade de projetos com barra de filtros em pílula branca (filtros vêm do ProjetosContext): no celular/tablet a barra é uma linha só com rolagem horizontal e no desktop ela quebra em várias linhas. Grid responsivo de 1 → 2 → 3 colunas e entrada escalonada .card-entrada. Aceita limite opcional de itens."
+                        descricao="Grade de projetos com barra de filtros em pílula branca (filtros vêm do ProjetosContext): no celular/tablet a barra é uma linha só com rolagem horizontal e no desktop ela quebra em várias linhas. Grid responsivo de 1 → 2 → 3 colunas; os cards fazem a entrada em cascata com GSAP (ScrollTrigger) e a animação repete ao trocar o filtro. Aceita limite opcional de itens."
                         copiado={copiado}
                         aoCopiar={copiarTexto}
                         codigoJSX={`import { GaleriaProjetos } from "../componentes/layout/GaleriaProjetos/GaleriaProjetos.jsx";
@@ -1105,7 +1105,7 @@ import { FaWhatsapp } from "react-icons/fa";
                     <UtilDoc
                         nome=".tabular + foco global"
                         arquivo="style.css"
-                        descricao="Números tabulares para contadores e métricas, foco :focus-visible roxo em todos os controles e prefers-reduced-motion que desliga reveals e animações. Junto com .card-entrada e .animate-fade-in-up, fecha a camada de movimento do sistema."
+                        descricao="Números tabulares para contadores e métricas, foco :focus-visible roxo em todos os controles e prefers-reduced-motion que desliga reveals e animações. Junto com .animate-fade-in-up e os tokens de movimento em src/motion/gsap.js (GSAP + ScrollTrigger: easing power3.out, durações 180/450/900 ms), fecha a camada de movimento do sistema."
                         codigo={`<span className="tabular text-4xl font-titulo font-black">+200</span>
 
 /* foco do teclado, já global em style.css */
